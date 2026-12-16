@@ -57,3 +57,14 @@ The existing draft pull request will update automatically. Comment with your tes
 | Explanation, reproducible evidence and AI disclosure | 10 |
 
 Passing requires all supplied tests, a working manual demonstration and maintainer review. Additional independent cases may be used.
+
+## Required research and staged review
+
+This is a multi-stage task, not merely a code-generation exercise. AI use is allowed throughout, but generated claims are not evidence. Complete these checkpoints in order:
+
+1. **Research and design:** read the official Python documentation for JSON, pathlib and argparse. Compare JSON with SQLite for this prototype; explain two tradeoffs and why the required JSON format is reasonable. Cite actual pages consulted. Draw a simple flow of remember/recall/correct/forget, and predict what happens on malformed input. Commit RESEARCH.md and post a checkpoint comment in this PR before implementation. Ask the maintainer to review your plan.
+2. **Implementation:** implement the CLI after design review. Run the supplied tests locally, record one actual debugging or verification session, and commit the implementation separately.
+3. **Independent investigation:** create a separate test_extra.py with at least four original tests, including Unicode or spaces, two independent files, a failed operation that preserves data, and a case you discover through manual exploration. Run both test suites. Explain why each new case matters and report actual outcomes. Use synthetic data only.
+4. **Demonstration and follow-up:** complete SUBMISSION.md with the actual commands and results, then demonstrate the program running to the maintainer. The maintainer will choose a fresh input and request one small change after inspecting your submission. You may use AI, but must implement and demonstrate that change yourself before approval. Do not invent results or preempt the review with an assumed change.
+
+The 100-point rubric above remains the implementation assessment. Research, separate commits, original tests, demonstration and the maintainer-selected follow-up are additional mandatory acceptance gates. Stage RESEARCH.md and test_extra.py explicitly in their respective commits. Do not change the supplied tests. A single generated response or a passing test report alone is insufficient.
