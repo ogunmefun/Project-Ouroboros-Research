@@ -1,39 +1,54 @@
-# Project Ouroboros Research
+<h1 align="center">A L E X A N D R I A</h1>
+<p align="center"><strong>Project Ouroboros · Public Research &amp; Preview</strong></p>
+<p align="center"><em>Never complete. Always becoming.</em></p>
 
-*Never complete. Always becoming.*
+---
 
-An independent public research and prototyping companion to Project Ouroboros, the experimental architecture behind Alexandria, a persistent friend-like AI companion.
+## A glimpse of what comes next
 
-## Research focus
+**Christmas Day · December 25, 2026**
 
-We investigate whether memory, temporal awareness, computational emotional states, uncertainty and bounded adaptation can improve human–AI interaction beyond a language model alone. This is an open research question, not a demonstrated claim of consciousness or therapeutic effectiveness.
+Alexandria is an independent research project exploring what a persistent, context-aware AI companion could become. Rather than starting from the assumption that a conversation ends when a window closes, the project asks how a system might carry forward meaningful context, recognize uncertainty, learn from corrections, and respond with greater continuity.
 
-| Research area | Context |
-|---|---|
-| Persistent memory and correction | Mnemosyne |
-| Time-aware interaction | Chronos |
-| Emotional uncertainty | Aporia |
-| Computational emotional expression | Pantheon |
-| Safety coordination | Hermes |
-| Responsible adaptation | Asclepius (proposed research) |
+**The Christmas Day interactive preview is scheduled for December 25, 2026.** This repository is its official public home. The launch link will appear here once the reviewed demo is deployed and verified.
 
-## Start here
+[**Meet Alexandria →**](ALEXANDRIA.md) · [**Christmas Day preview →**](PREVIEW.md) · [**Research overview →**](research/OVERVIEW.md)
 
-- [Research overview](research/OVERVIEW.md)
-- [Experimental methodology and reading](research/METHODOLOGY.md)
-- [Responsible adaptation](research/RESPONSIBLE_ADAPTATION.md)
-- [Contribution and portfolio guidelines](CONTRIBUTING.md)
+## The three things to know
 
-## Active research tasks
+| | |
+| :--- | :--- |
+| **What Alexandria is today** | A local, experimental text-based research prototype. Foundational memory, correction and temporal context are being developed and evaluated alongside broader conversational behavior. |
+| **What visitors will experience** | A guided, interactive browser preview using fictional scenarios. It is designed to illustrate the research vision rather than offer unrestricted live chat. |
+| **What Alexandria could become** | A more continuous and adaptable companion with better long-term context, natural conversation, transparent uncertainty, and meaningful user control. This is a direction for research, not a promise of released functionality. |
+
+## Why this project exists
+
+A language model can produce a convincing answer in the moment. The deeper question is whether a companion can remain consistent over time, understand the limits of what it knows, respect a correction, disagree honestly, and adapt without surrendering its identity or the user's autonomy.
+
+Alexandria investigates those questions as software engineering and human–AI interaction research. It is not a claim of consciousness, simulated human life, therapeutic effectiveness, or a replacement for human relationships.
+
+## Research
+
+This repository is also the public research and prototyping companion to Ouroboros. Contributors can investigate isolated problems and demonstrate their own reproducible work without needing access to the private system.
+
+- [Research overview](research/OVERVIEW.md) — research questions and independent experiments
+- [Experimental methodology and reading](research/METHODOLOGY.md) — baselines, controls, reproducibility and evidence
+- [Responsible adaptation](research/RESPONSIBLE_ADAPTATION.md) — a conceptual direction for learning from mistakes without uncontrolled changes
+- [Contribution and portfolio guidelines](CONTRIBUTING.md) — individual contribution credit and review expectations
+
+### Active research task
 
 | Task | Objective | Status |
-|---|---|---|
-| [001 — Mnemosyne](../../pull/1) | Runnable persistent memory prototype, research, testing and demonstration | In progress; awaiting contributor work |
+| :--- | :--- | :--- |
+| [001 — Mnemosyne](https://github.com/ogunmefun/Project-Ouroboros-Research/pull/1) | Independent, runnable persistent-memory prototype with research, testing and demonstration | Open; pending review |
 
-## Development workflow
+Contributors should use the designated task branch, complete research checkpoints, document actual outcomes, and submit their results for review. AI assistance is welcome; contributors remain responsible for understanding and verifying their work.
 
-Open the Pull Requests tab to find active tasks. Complete research checkpoints, work on the specified task branch, run tests locally and submit results for review. AI-assisted development is welcome; contributors are responsible for understanding, testing and documenting their work. Do not merge your own changes or commit directly to main.
+---
 
-## Attribution and boundaries
+**Founded and directed by [Ademide Ogunmefun](https://github.com/ogunmefun).**
 
-Project Ouroboros is directed by its founder, Ademide Ogunmefun. This repository provides a separate space for contributors to build and demonstrate their own reviewed work. It does not contain Alexandria's production code, confidential research records or private conversations. Use synthetic examples only. No completed contributor results are claimed until evidence and review are available.
+Public research and preview materials are separate from Alexandria's private implementation. This repository does not release the core runtime, private conversations, credentials or confidential test materials. The interactive preview will use original public-safe presentation code and fictional examples.
+
+*Research first. Evidence before claims. Progress without pretending to be finished.*

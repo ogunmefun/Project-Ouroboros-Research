@@ -19,6 +19,8 @@ The names are conceptual metaphors, not claims of consciousness, biological life
 
 This public companion repository contains independent educational prototypes and reproducible experiments. Task 001 isolates a small part of the memory problem: storing fictional facts across process restarts, correcting records and handling missing or malformed data. It is not the production memory system and does not demonstrate human-like understanding.
 
+The repository also serves as the official public home for Alexandria's Christmas Day interactive preview (December 25, 2026). The preview is a visitor-oriented demonstration with fictional scenarios, separate from contributors' independent experiments and from the private system. See [the public introduction](../ALEXANDRIA.md) and [preview announcement](../PREVIEW.md). A guided interaction illustrates a research question; it is not a substitute for experimental evidence.
+
 Future contributions may investigate retrieval accuracy, uncertainty, usability or lightweight evaluation. Each contribution must state what it actually tests, what it does not establish and how another person can reproduce the result.
 
 *Never complete. Always becoming.*
