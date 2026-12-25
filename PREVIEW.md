@@ -1,12 +1,12 @@
 # Alexandria — Christmas Day Public Preview
 
-**December 25, 2026 · Planned public launch**
+**Released December 25, 2026 · [Open the preview →](https://ogunmefun.github.io/Project-Ouroboros-Research/)**
 
-The first public interactive experience is designed to let visitors understand Alexandria through a conversation rather than a technical presentation. This is the official home of the preview; the live experience link will be added after deployment and verification.
+The first public interactive experience is designed to let visitors understand Alexandria through a conversation rather than a technical presentation. This is the official home of the preview.
 
 ## What to expect
 
-The preview is a short, guided experience built around fictional interactions. Visitors will be able to make choices and see how the experience responds. It is an illustration of selected research ideas and an introduction to the longer-term vision, not a production chat service.
+The preview is a short, guided experience built around fictional interactions. Visitors can make choices and see how the experience responds. It is an illustration of selected research ideas and an introduction to the longer-term vision, not a production chat service.
 
 ### Remember a detail
 
@@ -32,15 +32,15 @@ A clearly labeled future concept imagines a companion returning to a previously 
 | **Current research** | A description of the local prototype and active research, with appropriate limits. |
 | **Future concept** | An illustration of intended possibilities, not functionality that is currently available. |
 
-The launch design is intentionally lightweight: no sign-up, public inference endpoint, paid API, model download or installation is intended. It is designed around fictional choice-based scenarios rather than personal user conversations. The final deployed artifact will determine which interactions are available; these descriptions are the intended content, not a statement that deployment has already occurred.
+The preview is lightweight and entirely static: there is no sign-up, public AI inference, model download or installation. It uses fictional conversations with set choices, asks for no text, and doesn’t store or send what visitors choose. GitHub hosts the page and handles ordinary web requests under its own policies.
 
 ## Release status
 
 - **Public home:** this repository.
-- **Target:** Christmas Day, December 25, 2026.
-- **Interactive preview:** awaiting publication and verification.
+- **Released:** Christmas Day, December 25, 2026.
+- **Interactive preview:** [live](https://ogunmefun.github.io/Project-Ouroboros-Research/); scripted and static.
 - **Private Alexandria runtime:** not part of this release.
 
-The published preview should be independently reviewed before its link is promoted here. The release is an invitation to explore the project's direction, not a promise of a particular production timeline.
+The release is an invitation to explore the project's direction, not a promise of a particular production timeline.
 
 [Learn what Alexandria is today and where it could go](ALEXANDRIA.md) · [Return to the repository](README.md)
