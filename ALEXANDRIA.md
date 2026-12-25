@@ -25,7 +25,7 @@ These are research goals. Their implementation and effectiveness must be establi
 
 Alexandria is a local experimental text research prototype. Its foundational work includes persistent memory and correction, temporal context, uncertainty-aware behavior, and computational emotional expression as areas of implementation and evaluation. Broader integration, reliability, privacy, safeguards and naturalness remain ongoing research.
 
-There is no public general-purpose Alexandria chat service. The Christmas Day browser preview is intentionally a separate, guided experience. It will show selected ideas through fictional interactions rather than expose the private implementation or represent pre-authored responses as AI inference.
+There is no public general-purpose Alexandria chat service. The Christmas Day browser preview is intentionally a separate, guided experience. It shows selected ideas through fictional interactions without exposing the private implementation or presenting pre-authored responses as AI inference.
 
 ## Tomorrow · the research vision
 
@@ -45,7 +45,8 @@ Alexandria is a research system, not a sentient being, clinical product, or ment
 
 ## Explore the project
 
-- [Christmas Day preview](PREVIEW.md)
+- [Open the guided preview](https://ogunmefun.github.io/Project-Ouroboros-Research/)
+- [Christmas Day preview release note](PREVIEW.md)
 - [Research questions and contributor experiments](research/OVERVIEW.md)
 - [How the research is evaluated](research/METHODOLOGY.md)
 - [Project repository](README.md)
