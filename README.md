@@ -10,7 +10,7 @@
 
 Alexandria is an independent research project exploring what a persistent, context-aware AI companion could become. Rather than starting from the assumption that a conversation ends when a window closes, the project asks how a system might carry forward meaningful context, recognize uncertainty, learn from corrections, and respond with greater continuity.
 
-**The Christmas Day interactive preview is scheduled for December 25, 2026.** This repository is its official public home. The launch link will appear here once the reviewed demo is deployed and verified.
+**[Open the interactive preview →](https://ogunmefun.github.io/Project-Ouroboros-Research/)** It is a short, guided demonstration: every reply was written in advance, and no AI is running. This repository is its official public home.
 
 [**Meet Alexandria →**](ALEXANDRIA.md) · [**Christmas Day preview →**](PREVIEW.md) · [**Research overview →**](research/OVERVIEW.md)
 
@@ -19,7 +19,7 @@ Alexandria is an independent research project exploring what a persistent, conte
 | | |
 | :--- | :--- |
 | **What Alexandria is today** | A local, experimental text-based research prototype. Foundational memory, correction and temporal context are being developed and evaluated alongside broader conversational behavior. |
-| **What visitors will experience** | A guided, interactive browser preview using fictional scenarios. It is designed to illustrate the research vision rather than offer unrestricted live chat. |
+| **What visitors can experience** | A guided, interactive browser preview using fictional scenarios. It is designed to illustrate the research vision rather than offer unrestricted live chat. |
 | **What Alexandria could become** | A more continuous and adaptable companion with better long-term context, natural conversation, transparent uncertainty, and meaningful user control. This is a direction for research, not a promise of released functionality. |
 
 ## Why this project exists
@@ -49,6 +49,6 @@ Contributors should use the designated task branch, complete research checkpoint
 
 **Founded and directed by [Ademide Ogunmefun](https://github.com/ogunmefun).**
 
-Public research and preview materials are separate from Alexandria's private implementation. This repository does not release the core runtime, private conversations, credentials or confidential test materials. The interactive preview will use original public-safe presentation code and fictional examples.
+Public research and preview materials are separate from Alexandria's private implementation. This repository does not release the core runtime, private conversations, credentials or confidential test materials. The interactive preview uses original public-safe presentation code and fictional examples.
 
 *Research first. Evidence before claims. Progress without pretending to be finished.*
