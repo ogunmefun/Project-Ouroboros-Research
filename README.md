@@ -28,6 +28,15 @@ A language model can produce a convincing answer in the moment. The deeper quest
 
 Alexandria investigates those questions as software engineering and human–AI interaction research. It is not a claim of consciousness, simulated human life, therapeutic effectiveness, or a replacement for human relationships.
 
+## The human dimension
+
+Human emotion rarely exists in isolation. Grief can coexist with affection, confusion with curiosity, nostalgia with acceptance, and hope with uncertainty. Literature, philosophy and music are artistic reference points for exploring these contradictions and the limits of language.
+
+- **Headlock — Imogen Heap:** inner tension, wonder, restlessness and the desire to break free from one's own thoughts.
+- **White Ferrari — Frank Ocean:** memory, longing, nostalgia, change and the quiet acceptance of something that cannot remain the same.
+
+These are interpretive artistic influences, not claims about the artists' intentions. They inform a research vision concerned with context, ambiguity and emotional nuance, rather than reducing the human experience to a single feeling. Alexandria's computational handling of emotional cues is not evidence that the system experiences emotions itself.
+
 ## Research
 
 This repository is also the public research and prototyping companion to Ouroboros. Contributors can investigate isolated problems and demonstrate their own reproducible work without needing access to the private system.
