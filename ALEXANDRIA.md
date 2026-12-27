@@ -27,6 +27,8 @@ Alexandria is a local experimental text research prototype. Its foundational wor
 
 There is no public general-purpose Alexandria chat service. The Christmas Day browser preview is intentionally a separate, guided experience. It shows selected ideas through fictional interactions without exposing the private implementation or presenting pre-authored responses as AI inference.
 
+On December 26, 2026, the preview gained a second page: [Digital Biology](https://ogunmefun.github.io/Project-Ouroboros-Research/brain.html). It sets published findings about the human brain beside a map of Alexandria's design, and shows how a software repair could be proposed and checked by people. The comparison is for teaching, and the repair process hasn't been built.
+
 ## Tomorrow · the research vision
 
 A possible future Alexandria might be able to return to a topic after a considerable period, ask whether an old goal is still relevant, and adjust subsequent conversation to reflect the answer. The system could become more naturally expressive without sacrificing consistency, and more adaptable without losing the user's ability to correct it or decide what information is retained.
@@ -46,7 +48,8 @@ Alexandria is a research system, not a sentient being, clinical product, or ment
 ## Explore the project
 
 - [Open the guided preview](https://ogunmefun.github.io/Project-Ouroboros-Research/)
-- [Christmas Day preview release note](PREVIEW.md)
+- [Explore Digital Biology](https://ogunmefun.github.io/Project-Ouroboros-Research/brain.html)
+- [About the preview and exhibit](PREVIEW.md)
 - [Research questions and contributor experiments](research/OVERVIEW.md)
 - [How the research is evaluated](research/METHODOLOGY.md)
 - [Project repository](README.md)

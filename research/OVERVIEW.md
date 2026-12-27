@@ -21,6 +21,8 @@ This public companion repository contains independent educational prototypes and
 
 The repository also serves as the official public home for Alexandria's Christmas Day interactive preview (December 25, 2026). The preview is a visitor-oriented demonstration with fictional scenarios, separate from contributors' independent experiments and from the private system. See [the public introduction](../ALEXANDRIA.md) and [preview announcement](../PREVIEW.md). A guided interaction illustrates a research question; it is not a substitute for experimental evidence.
 
+Since December 26, 2026, the preview also includes [Digital Biology](https://ogunmefun.github.io/Project-Ouroboros-Research/brain.html), an exhibit connected to the Asclepius theme above. It uses a fictional fault to show how a repair could be proposed, tested and approved by people, and it describes three proposed studies and what would make us stop each one. The repair process hasn't been built. See [Responsible adaptation](RESPONSIBLE_ADAPTATION.md) for the thinking behind it.
+
 Future contributions may investigate retrieval accuracy, uncertainty, usability or lightweight evaluation. Each contribution must state what it actually tests, what it does not establish and how another person can reproduce the result.
 
 *Never complete. Always becoming.*
