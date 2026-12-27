@@ -17,6 +17,15 @@ const DETAILS = {
 };
 const NAMES = { alex: "Alexandria", visitor: "You" };
 
+// The space the header takes while scrolling. styles.css sets it; a header with several rows takes none.
+const headerHeight = () => parseFloat(getComputedStyle(root).getPropertyValue("--top"));
+const topBar = document.querySelector(".top"), chatBar = document.querySelector(".chat-head");
+const bars = new ResizeObserver(() => {
+  root.classList.toggle("tall-top", topBar.offsetHeight > 72);
+  root.classList.toggle("tall-chat", chatBar.offsetHeight > innerHeight * .4);
+});
+bars.observe(topBar); bars.observe(chatBar);
+
 let state = null;
 let nearPond = false;
 
@@ -65,7 +74,7 @@ function say(id) {
   // Bring the new lines and the next choices into view together where they fit.
   const top = added[0].getBoundingClientRect().top;
   const bottom = $("choices").getBoundingClientRect().bottom;
-  const header = 56 + document.querySelector(".chat-head").offsetHeight + 12;
+  const header = headerHeight() + (root.classList.contains("tall-chat") ? 0 : chatBar.offsetHeight) + 12;
   const move = Math.min(bottom - innerHeight + 16, top - header);
   if (move > 0) scrollBy({ top: move });
 }
@@ -101,7 +110,7 @@ function leave() {
   const card = document.querySelector(`#picker [data-scenario="${scenarioId}"]`);
   card.focus({ preventScroll: true });
   // Show the section from its top, or further down if the card in focus would be out of view.
-  const header = 56, gap = 16, box = card.getBoundingClientRect();
+  const header = headerHeight(), gap = 16, box = card.getBoundingClientRect();
   const reveal = Math.min(box.bottom + gap - innerHeight, box.top - header - gap);
   scrollBy({ top: Math.max($("experience").getBoundingClientRect().top - header, reveal) });
 }

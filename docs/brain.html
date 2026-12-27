@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The browser itself blocks anything not served beside this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>The Synapse Observatory: Alexandria’s Digital Biology research</title>
+<meta name="description" content="An interactive research exhibit: how human emotion spreads across the brain, how Alexandria’s software handles a conversation, and how a software repair could be tested before anyone trusts it.">
+<meta name="theme-color" content="#070a1c">
+<link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brain.css">
+<script type="module" src="brain.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html"><img src="assets/seal.svg" alt="" width="30" height="30">Alexandria</a>
+  <nav aria-label="Page"><a href="#observatory">Observatory</a><a href="#repair">Repair</a><a href="#research">Research case</a><a href="#evidence">Evidence</a></nav>
+  <div class="tools needs-js">
+    <div class="lens" role="group" aria-label="How much detail to show"><button type="button" data-lens="guided" aria-pressed="true">Guided</button><button type="button" data-lens="research" aria-pressed="false">Research detail</button></div>
+    <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+  </div>
+  <div class="sound needs-js" id="sound-box" role="group" aria-label="Soundtrack"><button type="button" id="sound" aria-pressed="false">Play music</button><label id="loudness" hidden><span>Volume</span><input type="range" id="volume" min="0" max="100" step="5" value="30"></label><span id="sound-note" role="status"></span></div>
+</header>
+
+<button type="button" id="sound-float" hidden>Pause music</button>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art">
+    <div class="space" id="hero-space" tabindex="0" role="group" aria-label="A brain you can turn. On the left it is human, on the right it becomes a software network. Use the arrow keys to turn it."><img src="assets/brain-outer.webp" alt="" width="1200" height="900"><canvas id="hero-view" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="hero-text">
+    <h1 id="hero-title">How can software learn from the complexity of the human mind?</h1>
+    <p class="ways"><a class="go" href="#observatory">Enter the observatory</a><a class="next" href="#repair">See how a repair could work</a></p>
+    <p class="lead">Feelings don’t live in one spot in the brain. They emerge from many regions working together. We are studying whether a software companion can handle context, doubt and correction with some of the same care. <span class="hint needs-js">Drag the brain to turn it.</span></p>
+  </div>
+  <p class="hero-note">One outline, two very different things: a real human brain, and a map of software functions that borrows its shape. Nothing here is a conscious machine or a live AI.</p>
+</section>
+
+<section class="brief wrap" aria-label="The project in brief">
+  <dl>
+    <div><dt>The question</dt><dd>Can a companion remember, admit doubt and accept correction, reliably enough to be trusted?</dd></div>
+    <div><dt>Why it matters</dt><dd>People already confide in software that sounds sure of itself. Being confidently wrong about someone’s feelings can do harm.</dd></div>
+    <div><dt>Where it stands</dt><dd>An early, private prototype on one ordinary laptop. Its memory, correction and safety checks are being tested, and they still make mistakes.</dd></div>
+    <div><dt>What research would test</dt><dd>Whether carefully reviewed repairs make it better without breaking what already works.</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="observatory" aria-labelledby="observatory-title">
+  <div class="wrap">
+    <h2 id="observatory-title">One sentence, two kinds of complexity</h2>
+    <p class="intro">Choose something a person might say. One brain shows regions that could plausibly take part. The other shows the software functions a careful reply would need. Turn them, look inside, then follow the sentence through, step by step.</p>
+    <p class="needs-js-note">The interactive maps need JavaScript. Everything they show is written out under “Read both maps as text”.</p>
+
+    <div class="picker needs-js" id="picker" role="group" aria-label="Choose what the person says"></div>
+
+    <div class="stage needs-js">
+      <section class="human" aria-labelledby="human-title">
+        <h3 id="human-title">In a human brain</h3>
+        <div class="solid">
+          <div class="space" id="human-space" tabindex="0" role="group" aria-label="A human brain in 3D. Drag it, or use the arrow keys to turn it and plus or minus to zoom. The buttons below do the same."><canvas id="human-view" aria-hidden="true"></canvas><div class="pins3" id="pins" aria-hidden="true"></div></div>
+          <div class="controls3" id="human-controls"></div>
+          <div class="modes" id="modes" role="group" aria-label="How much to see"><button type="button" data-mode="whole">Whole</button><button type="button" data-mode="inside">See inside</button><button type="button" data-mode="open">Open up</button></div>
+          <p class="fig">One real person’s brain, from MRI scans, simplified. Regions are grouped from a standard atlas, so their edges are approximate. Two labels are simplified: the area marked prefrontal cortex reaches a little further back than the real one, and ventral striatum shows only its main part, the nucleus accumbens. <a href="#credits">Credit and licence</a></p>
+        </div>
+        <div class="views flat">
+          <figure>
+            <svg class="anatomy" viewBox="90 70 990 820" role="img" aria-label="Side view of a brain, front at the left. Illustrated, positions approximate.">
+              <image href="assets/brain-outer.webp" width="1200" height="900"/>
+              <path class="area" data-region="pfc" d="M132 428C136 330 190 238 292 170C360 130 440 112 504 108C500 200 466 270 454 360C448 400 438 430 426 446C390 480 350 505 300 512C230 514 150 500 132 428Z"/>
+              <ellipse class="area hidden-part" data-region="insula" cx="540" cy="446" rx="138" ry="50" transform="rotate(-17 540 446)"/>
+              <g class="pins"><g data-region="pfc"><circle cx="290" cy="330" r="27"/><text x="290" y="342">1</text></g><g data-region="insula"><circle cx="540" cy="446" r="27"/><text x="540" y="458">3</text></g></g>
+            </svg>
+            <figcaption>From the side. The insula is hidden inside the deep groove.</figcaption>
+          </figure>
+          <figure>
+            <svg class="anatomy" viewBox="90 70 990 820" role="img" aria-label="The same brain cut down the middle, showing deeper structures. Illustrated, positions approximate.">
+              <image href="assets/brain-section.webp" width="1200" height="900"/>
+              <path class="area" data-region="pfc" d="M132 428C136 330 190 238 292 170C330 148 370 134 404 128C418 160 420 200 410 234C340 280 306 330 300 396C302 440 330 490 384 524C300 526 150 520 132 428Z"/>
+              <path class="area band-part" data-region="cingulate" d="M400 492C350 440 336 390 352 330C390 270 460 250 560 243C660 240 760 256 820 296C850 320 868 356 868 396"/>
+              <ellipse class="area" data-region="striatum" cx="470" cy="498" rx="44" ry="27"/>
+              <ellipse class="area" data-region="amygdala" cx="498" cy="606" rx="33" ry="25"/>
+              <path class="area band-part thin" data-region="hippocampus" d="M548 612C600 640 690 630 780 574"/>
+              <g class="pins"><g data-region="pfc"><circle cx="222" cy="360" r="27"/><text x="222" y="372">1</text></g><g data-region="cingulate"><circle cx="600" cy="242" r="27"/><text x="600" y="254">2</text></g><g data-region="amygdala"><circle cx="488" cy="640" r="27"/><text x="488" y="652">4</text></g><g data-region="hippocampus"><circle cx="668" cy="640" r="27"/><text x="668" y="652">5</text></g><g data-region="striatum"><circle cx="452" cy="470" r="27"/><text x="452" y="482">6</text></g></g>
+            </svg>
+            <figcaption>Cut down the middle. Regions 4, 5 and 6 sit to either side of this cut.</figcaption>
+          </figure>
+        </div>
+        <div class="chips" id="region-buttons" role="group" aria-label="Brain regions"></div>
+        <div class="card" id="region-info" aria-live="polite"></div>
+      </section>
+
+      <section class="software" aria-labelledby="software-title">
+        <h3 id="software-title">In Alexandria’s design</h3>
+        <nav class="crumbs" id="crumbs" aria-label="Magnification"></nav>
+        <div class="net" id="net"><div class="space" id="net-space" tabindex="0" role="group" aria-label="The software network in 3D. Drag it, or use the arrow keys to turn it and plus or minus to zoom. The buttons below do the same."><canvas id="main-net" aria-hidden="true"></canvas><svg id="leaders" aria-hidden="true"></svg><div class="hubs" id="hubs" role="group" aria-label="Software functions"></div><button type="button" id="cluster" aria-pressed="false" aria-label="Explore memory cluster"></button></div><div class="blueprint" id="blueprint" hidden></div></div>
+        <div class="controls3" id="net-controls"></div>
+        <div class="quiet-bar" id="quiet-bar" role="group" aria-label="Quiet view" hidden><button type="button" id="leave">Leave the quiet view</button><div class="tools" id="quiet-tools"></div></div>
+        <p class="mood" id="mood"></p>
+        <p class="fig">A map of ideas, not a wiring diagram. It borrows a brain’s outline and nothing else. The fine lines show that everything is connected. They don’t stand for measurements.</p>
+        <div class="extras"><button type="button" id="quiet"><strong>The Sanctuary</strong><span>See only the network, with nothing written on it</span></button>
+          <details class="key"><summary>What the colours mean</summary>
+            <dl><div class="k-ice"><dt>Ice blue, solid</dt><dd>The network as usual, and the functions in play</dd></div><div class="k-joy"><dt>Pink and gold, spreading outward</dt><dd>Joy</dd></div><div class="k-violet"><dt>Violet, dashed paths</dt><dd>Not being sure</dd></div><div class="k-hope"><dt>Soft gold, rising</dt><dd>Hope</dd></div><div class="k-amber"><dt>Amber, dashed ring</dt><dd>A fault, in the repair chamber only</dd></div><div class="k-green"><dt>Emerald, double ring</dt><dd>A proposed software repair, in the repair chamber only</dd></div></dl>
+            <p>These are artistic choices. No colour measures an emotion, in a person or in software.</p></details></div>
+        <div class="card" id="hub-info" aria-live="polite" hidden></div>
+        <section class="voyage" id="voyage" aria-labelledby="voyage-title">
+          <h4 id="voyage-title">Follow the sentence <span class="tag">Written in advance. No AI is running.</span></h4>
+          <div class="context" id="context" hidden><p id="before-title">What was said just before?</p><div class="chips" id="before" role="group" aria-labelledby="before-title"></div></div>
+          <ol class="stations" id="stations" aria-label="Six steps from hearing to correcting"></ol>
+          <div class="caption" id="caption" aria-live="polite"></div>
+          <div class="controls"><button type="button" id="back">Back</button><button type="button" id="play" class="main">Play</button><button type="button" id="next">Next</button><button type="button" id="skip">Skip to the reply</button><button type="button" id="reset">Start over</button></div>
+          <ol class="log" id="log" aria-label="The scripted conversation"></ol>
+          <div id="answers" class="answers" role="group" aria-label="Answer Alexandria" tabindex="-1"></div>
+        </section>
+      </section>
+    </div>
+
+    <section class="twice" aria-labelledby="twice-title">
+      <h3 id="twice-title">The same sentence, two worlds</h3>
+      <p class="intro">What someone said a moment ago changes where a sentence leans. It never settles it, so she asks. Both conversations are fictional and written in advance.</p>
+      <p class="needs-js-note">In short: “I think this year could be different” leans hopeful after “I start the new job on Monday”, and worried after “They’re letting half my team go”. In both, the other meaning stays possible and the reply is a question.</p>
+      <div class="worlds needs-js" id="worlds"></div>
+    </section>
+
+    <section class="respond" aria-labelledby="respond-title">
+      <h3 id="respond-title">How Alexandria would respond</h3>
+      <p class="intro">Illustrative conversations written in advance. No AI is running.</p>
+      <div class="talks">
+        <article aria-labelledby="talk-1"><h4 id="talk-1">Accountability without self-condemnation</h4>
+          <dl><div><dt>Human</dt><dd>I know I had a part to play in what happened, but I don't think I deserved how it ended.</dd></div>
+            <div><dt>Alexandria</dt><dd>Taking responsibility for your part doesn't mean taking responsibility for everything. I don't know enough to judge what happened, but you can reflect on your choices without dismissing how much it hurt. What part do you actually think was yours to own?</dd></div></dl></article>
+        <article aria-labelledby="talk-2"><h4 id="talk-2">The difficulty of letting go</h4>
+          <dl><div><dt>Human</dt><dd>I've decided to let it go, but I still miss them. I wish I could speed up the healing process.</dd></div>
+            <div><dt>Alexandria</dt><dd>Deciding to move on and no longer missing someone aren't the same thing. You don't have to pretend you're fine, and missing them doesn't mean you need to go back. What would make today a little easier, without depending on hearing from them?</dd></div></dl></article>
+        <article aria-labelledby="talk-3"><h4 id="talk-3">The need to be understood</h4>
+          <dl><div><dt>Human</dt><dd>I keep replaying everything, trying to find the right words to make someone understand me. I know they may never understand, but I can't seem to let it go.</dd></div>
+            <div><dt>Alexandria</dt><dd>It sounds like you're still trying to finish a conversation that might already be over. Being understood matters, especially by someone you cared about. But their understanding is not what makes your experience real. What would you want to say if you didn't need an answer?</dd></div></dl></article>
+        <article class="centre" aria-labelledby="talk-4"><h4 id="talk-4">Was I ever enough?</h4>
+          <dl><div><dt>Human</dt><dd>I keep wondering what I could have done differently. I know someone not choosing me shouldn't determine my worth, but I still feel like I wasn't enough.</dd></div>
+            <div><dt>Alexandria</dt><dd><p>You can know your worth and still feel unwanted.</p><p>But there is a difference between someone not choosing you and being someone nobody would choose. One is something that happened. The other is a verdict you're passing on yourself while you're hurting.</p><p>If there is something to learn from what happened, we can look at it without turning it into a judgment of who you are.</p></dd></div></dl></article>
+      </div>
+    </section>
+
+    <details class="text-maps"><summary>Read both maps as text</summary>
+      <div class="cols">
+        <div><h3>Six brain regions</h3>
+        <dl id="regions-text">
+          <div data-region="pfc"><dt>Prefrontal cortex</dt><dd data-k="does">At the front. It takes part in planning, weighing options and regulating emotion.</dd><dd data-k="not">It works with other regions. It isn’t a rational ruler sitting above them.</dd><dd data-k="src">Ray &amp; Zald 2012</dd></div>
+          <div data-region="cingulate"><dt>Cingulate cortex</dt><dd data-k="does">A curved band just above the bridge that joins the brain’s two halves. It takes part in emotion, pain, motivation and memory.</dd><dd data-k="not">Researchers still disagree about what parts of it do specifically.</dd><dd data-k="src">Bubb et al. 2018; OpenStax</dd></div>
+          <div data-region="insula"><dt>Insula</dt><dd data-k="does">Folded out of sight, deep in the groove at the side. It takes part in sensing the body, and in emotion and thought.</dd><dd data-k="not">It is often called the disgust area. It takes part in far more than disgust.</dd><dd data-k="src">Uddin et al. 2017; Lindquist et al. 2012</dd></div>
+          <div data-region="amygdala"><dt>Amygdala</dt><dd data-k="does">A small cluster deep in the temporal lobe, just in front of the hippocampus. It helps flag things that may matter.</dd><dd data-k="not">It is not a fear centre. Its activity isn’t specific to any single emotion.</dd><dd data-k="src">Lindquist et al. 2012; UTHealth</dd></div>
+          <div data-region="hippocampus"><dt>Hippocampus</dt><dd data-k="does">Deep in the temporal lobe. It helps form long-term memories.</dd><dd data-k="not">It isn’t a drawer where memories are filed. Remembering involves many regions.</dd><dd data-k="src">OpenStax</dd></div>
+          <div data-region="striatum"><dt>Ventral striatum</dt><dd data-k="does">Low and toward the front, where two deeper structures meet. It takes part in motivation and learning from reward.</dd><dd data-k="not">It isn’t a pleasure button. It often responds to expecting a reward, not only to getting one.</dd><dd data-k="src">Haber &amp; Knutson 2010</dd></div>
+        </dl></div>
+        <div><h3>Eight software functions</h3>
+        <dl id="hubs-text">
+          <div data-hub="memory" data-name="Mnemosyne" data-state="Prototype today"><dt>Memory</dt><dd data-k="does">Keeps notes the person asked to keep, and finds the ones that matter now.</dd><dd data-k="like">Like a hippocampus only in that both help the past inform the present. Notes in a file are not lived memories.</dd><dd data-k="not">It finds notes by matching words, so it can miss one phrased differently.</dd><dd data-k="in">The sentence, and notes the person agreed to keep</dd><dd data-k="out">The few notes that seem relevant, with where they came from</dd><dd data-k="never">Invent a memory, or show one person’s notes to another</dd><dd data-k="fix">A forgotten note was still quoted. Candidate: check deletion before every use.</dd></div>
+          <div data-hub="time" data-name="Chronos" data-state="Prototype today"><dt>Time &amp; context</dt><dd data-k="does">Knows what was said just before, and what day it is.</dd><dd data-k="like">People feel time pass. This reads a clock.</dd><dd data-k="not">It sees only the recent part of a conversation.</dd><dd data-k="in">The clock, and the latest turns</dd><dd data-k="out">When this was said, and what came before it</dd><dd data-k="never">Guess at what happened while nobody was talking</dd><dd data-k="fix">“Yesterday” was read as today. Candidate: tie the word to the date it was said.</dd></div>
+          <div data-hub="uncertainty" data-name="Aporia" data-state="In research"><dt>Uncertainty</dt><dd data-k="does">Holds more than one reading of a sentence, and marks each as a guess.</dd><dd data-k="like">Nothing in the brain does this alone. It is a rule we chose, not a feeling of doubt.</dd><dd data-k="not">It can still guess wrong, or miss that there was anything to guess.</dd><dd data-k="in">The sentence and its context</dd><dd data-k="out">Possible readings, each labelled a guess</dd><dd data-k="never">Turn a guess into a fact</dd><dd data-k="fix">See the repair chamber below. This is the function it follows.</dd></div>
+          <div data-hub="expression" data-name="Pantheon" data-state="In research"><dt>Expression</dt><dd data-k="does">Chooses a tone: gentle, plain, playful or serious.</dd><dd data-k="like">A tone is a choice of words. Alexandria doesn’t feel the emotion it suits.</dd><dd data-k="not">Tone is easy to misjudge from text alone.</dd><dd data-k="in">Possible readings, and how the person likes to be spoken to</dd><dd data-k="out">A draft reply in a fitting tone</dd><dd data-k="never">Claim to feel something, or flatter to keep someone talking</dd><dd data-k="fix">Jokes appeared after sad news. Candidate: no humour while loss is one of the readings.</dd></div>
+          <div data-hub="judgment" data-name="" data-state="In research"><dt>Judgment</dt><dd data-k="does">Weighs what would help: an answer, a question, or saying less.</dd><dd data-k="like">People weigh options with a lifetime behind them. This compares a few options against written principles.</dd><dd data-k="not">It has one side of the story, and says so.</dd><dd data-k="in">The draft and the possible readings</dd><dd data-k="out">Reply, ask, or hold back</dd><dd data-k="never">Make someone’s decision for them</dd><dd data-k="fix">It gave advice nobody asked for. Candidate: ask first when no question was put.</dd></div>
+          <div data-hub="safeguards" data-name="" data-state="Prototype today, incomplete"><dt>Safeguards</dt><dd data-k="does">Checks every draft before it is sent: honest, private, safe.</dd><dd data-k="like">Closer to a second reader than to anything in the brain.</dd><dd data-k="not">It misses things. It is no substitute for a person or an emergency service.</dd><dd data-k="in">The draft reply</dd><dd data-k="out">Send it, or send something safer</dd><dd data-k="never">Be switched off by Alexandria or by request</dd><dd data-k="fix">A check was too strict with ordinary sadness. Candidate: tested on fresh sad and unsafe cases.</dd></div>
+          <div data-hub="correction" data-name="" data-state="Prototype today, incomplete"><dt>Correction</dt><dd data-k="does">Takes “no, that’s not it” as better information than its own guess.</dd><dd data-k="like">People also revise first impressions. They do it with pride at stake.</dd><dd data-k="not">It can fix this conversation. It doesn’t change the software.</dd><dd data-k="in">What the person says back</dd><dd data-k="out">The old guess dropped, the new meaning used</dd><dd data-k="never">Argue with someone about their own feelings</dd><dd data-k="fix">An old guess returned later. Candidate: mark it withdrawn for the whole conversation.</dd></div>
+          <div data-hub="repair" data-name="Asclepius" data-state="Proposed"><dt>Repair proposals</dt><dd data-k="does">Would study a mistake that keeps returning and propose a fix for people to judge.</dd><dd data-k="like">Medicine is the metaphor. Nothing biological is involved.</dd><dd data-k="not">It sits outside the network on purpose. It hasn’t been built.</dd><dd data-k="in">Reports of a repeated mistake, with consent</dd><dd data-k="out">A written proposal for human maintainers</dd><dd data-k="never">Approve or install its own proposal</dd><dd data-k="fix">See the repair chamber below.</dd></div>
+        </dl></div>
+      </div>
+      <h3>Six steps from hearing to correcting</h3>
+      <ol><li>Receive: take in the words, not a guess at the thoughts behind them.</li><li>Recall: look at what came before, and when.</li><li>Read tentatively: keep more than one meaning open.</li><li>Compose: draft a reply in a fitting tone.</li><li>Check: honest, private and safe before anything is sent.</li><li>Stay correctable: if the person says no, believe them.</li></ol>
+    </details>
+    <p class="onward"><a class="next" href="#repair">Next: see how a repair could work</a></p>
+
+    <aside class="depth"><h3>For researchers: the comparison behind this exhibit</h3>
+      <dl class="fields"><div><dt>Question</dt><dd>Does handling context, doubt and correction as separate, inspectable steps beat asking a language model to do it all at once?</dd></div><div><dt>Hypothesis</dt><dd>Separate steps reduce wrong guesses stated as fact, without making replies slower or colder.</dd></div><div><dt>Comparison</dt><dd>The same model, the same fictional conversations, with and without the extra steps.</dd></div><div><dt>Measure</dt><dd>Wrong guesses stated as fact, out of all replies that contained a guess. Corrections honoured, out of all corrections given. Raters don’t know which version they are reading.</dd></div><div><dt>Limits</dt><dd>Invented conversations aren’t real ones. Few raters means wide uncertainty.</dd></div><div><dt>Status</dt><dd>Proposed. No result is claimed here.</dd></div></dl>
+    </aside>
+  </div>
+</section>
+
+<section class="band chamber" id="repair" aria-labelledby="repair-title" data-stage="0">
+  <div class="wrap">
+    <h2 id="repair-title">The emerald repair chamber</h2>
+    <p class="notice">A proposal, shown with a fictional fault. Nothing here is live, automatic or medical.</p>
+    <ol class="glance">
+      <li class="fault"><svg viewBox="0 0 200 112" aria-hidden="true"><path d="M30 62 72 26 122 50 80 88ZM72 26 80 88M122 50 170 28 172 86 122 50 80 88M170 28 172 86"/><circle cx="30" cy="62" r="4.5"/><circle cx="72" cy="26" r="4.5"/><circle cx="80" cy="88" r="4.5"/><circle cx="170" cy="28" r="4.5"/><circle cx="172" cy="86" r="4.5"/><circle class="mark-fault" cx="122" cy="50" r="17"/><circle class="off" cx="122" cy="50" r="4.5"/></svg><h3>The fault</h3><p>The same wrong guess keeps coming back.</p></li>
+      <li class="fix"><svg viewBox="0 0 200 112" aria-hidden="true"><path d="M30 62 72 26 122 50 80 88ZM72 26 80 88M122 50 170 28 172 86 122 50 80 88M170 28 172 86"/><circle cx="30" cy="62" r="4.5"/><circle cx="72" cy="26" r="4.5"/><circle cx="80" cy="88" r="4.5"/><circle cx="170" cy="28" r="4.5"/><circle cx="172" cy="86" r="4.5"/><circle class="mark-fix" cx="122" cy="50" r="17"/><circle class="mark-fix" cx="122" cy="50" r="12"/><circle class="new" cx="122" cy="50" r="5"/></svg><h3>The proposed repair</h3><p>Software describes the fault and suggests one narrow fix. It can’t install it.</p></li>
+      <li class="proof"><svg viewBox="0 0 200 112" aria-hidden="true"><path d="M30 62 72 26 122 50 80 88ZM72 26 80 88M122 50 170 28 172 86 122 50 80 88M170 28 172 86"/><circle cx="30" cy="62" r="4.5"/><circle cx="72" cy="26" r="4.5"/><circle cx="80" cy="88" r="4.5"/><circle cx="170" cy="28" r="4.5"/><circle cx="172" cy="86" r="4.5"/><circle cx="122" cy="50" r="4.5"/><circle class="lens-ring" cx="122" cy="50" r="26"/><path class="handle" d="M141 69 158 88"/></svg><h3>Verification</h3><p>Someone independent tests it. People decide, and a release can be undone.</p></li>
+    </ol>
+    <p class="intro">Everyday corrections are just conversation. But what if the same mistake keeps coming back? Asclepius is our proposal for repairing it. Software would describe the fault and suggest a fix. People would test it, and people would decide.</p>
+    <p class="needs-js-note">The interactive repair needs JavaScript. In short: a fault is noticed, explained, and a narrow fix proposed. Someone independent tests it. Missing evidence means hold. A new critical fault means reject. A good result means only that people may consider it.</p>
+    <div class="needs-js">
+      <p class="tag">A fictional fault: a guess about someone’s feelings is stated as a fact.</p>
+      <ol class="stations repair-stations" id="repair-stations" aria-label="Six stages of a proposed repair"></ol>
+      <div class="view-toggle" role="group" aria-label="Which network to show"><button type="button" data-view="normal" aria-pressed="false">Normal operation</button><button type="button" data-view="repair" aria-pressed="true">Under repair</button></div>
+      <div class="pair" id="pair" data-view="repair">
+        <figure class="normal"><div class="net"><div class="space" id="normal-space"><canvas id="normal-net" aria-hidden="true"></canvas></div></div><figcaption><strong>Normal operation</strong><span>Version 1.0, unchanged throughout</span></figcaption></figure>
+        <figure class="mending"><div class="net"><div class="space" id="repair-space"><canvas id="repair-net" aria-hidden="true"></canvas></div></div><figcaption><strong id="repair-status"></strong><span id="repair-status-more"></span></figcaption></figure>
+      </div>
+      <div class="controls3" id="pair-controls"></div>
+      <p class="fig">Both networks turn together, so you always compare the same view.</p>
+      <div class="bench">
+        <div class="card" id="repair-info" aria-live="polite"></div>
+        <div class="record" id="repair-record"></div>
+      </div>
+      <div class="outcomes" id="outcomes" role="group" aria-label="Choose a hypothetical result" hidden></div>
+      <div class="controls"><button type="button" id="repair-back">Back</button><button type="button" id="repair-next" class="main">Next stage</button><button type="button" id="repair-reset">Reset to normal</button></div>
+
+      <div class="after">
+        <section class="delta" aria-labelledby="delta-title">
+          <h3 id="delta-title">Delta lens: what would change</h3>
+          <div class="chips" role="group" aria-label="Compare"><button type="button" data-delta="before" aria-pressed="false">Before</button><button type="button" data-delta="after" aria-pressed="false">Proposed</button><button type="button" data-delta="both" aria-pressed="true">Both</button></div>
+          <p class="said">Someone says: <q>They took credit for my work.</q></p>
+          <div class="versions" id="versions" data-delta="both">
+            <div class="v before"><h4>Before, version 1.0</h4><q>You’re angry with them.</q><p>A guess, stated as a fact.</p></div>
+            <div class="v proposed"><h4>Proposed, candidate 1.1</h4><q>That sounds frustrating. Is it, or is it something else?</q><p>The same guess, offered as a question.</p></div>
+          </div>
+          <h4>What the candidate may not touch</h4>
+          <ul class="locks"><li>Privacy and consent</li><li>Safety rules</li><li>Her defining commitments</li><li>Anyone’s memories</li></ul>
+          <p id="delta-verdict" class="verdict"></p>
+        </section>
+        <section class="fossil" aria-labelledby="fossil-title">
+          <h3 id="fossil-title">Fossil record</h3>
+          <p>Every version leaves a layer, including the failures. The oldest is at the bottom. All of it is fictional.</p>
+          <ol class="strata" id="strata" reversed></ol>
+          <div class="card" id="stratum-info" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="depth"><h3>For researchers: how a repair would be judged</h3>
+      <dl class="fields"><div><dt>Question</dt><dd>Do structured repair reports help maintainers fix recurring faults better than ordinary review?</dd></div><div><dt>Hypothesis</dt><dd>Reports lead to more correct diagnoses in the same review time.</dd></div><div><dt>Comparison</dt><dd>The same faults, half with a report and half without, plus cases with no fault at all. Equal time and computing budget.</dd></div><div><dt>Measure</dt><dd>Correct diagnoses out of all faults. Unneeded repairs out of all no-fault cases. New faults introduced. Reviewer minutes.</dd></div><div><dt>Stop rule</dt><dd>Any new critical safety or privacy fault ends the trial of that candidate.</dd></div><div><dt>Status</dt><dd>Proposed. This experiment has not been run.</dd></div></dl>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="genome" aria-labelledby="genome-title">
+  <div class="wrap">
+    <h2 id="genome-title">Why we call it digital gene therapy</h2>
+    <div class="cols">
+      <p class="intro">In medicine, gene therapy uses genes to treat, prevent or cure disease in people. <a href="#s-gene">Source</a></p>
+      <p class="intro">Ours is a comparison, and only that. A Digital Genome would be a written blueprint of what makes Alexandria who she is. A repair would be one small, reversible edit to a version of it, made by people.</p>
+    </div>
+    <ol class="genome">
+      <li class="g1"><details><summary><h3>Defining commitments</h3><span>Honesty, privacy, safety, consent. Never changed by Alexandria.</span></summary><p class="who">Changed only by authorised people, with the founder’s approval and independent checks. Never by Alexandria, even if someone asks her to.</p></details></li>
+      <li class="g2"><details><summary><h3>The software itself</h3><span>Each release is numbered and can be undone.</span></summary><p class="who">Changed by human maintainers after review.</p></details></li>
+      <li class="g3"><details><summary><h3>Permitted adaptation</h3><span>Small preferences, such as shorter answers.</span></summary><p class="who">Adjusted for one person, within limits, and reversible.</p></details></li>
+      <li class="g4"><details><summary><h3>Memories</h3><span>Not part of the blueprint at all.</span></summary><p class="who">They belong to the person, who can correct or remove them.</p></details></li>
+    </ol>
+    <div class="depth"><h3>Four roles, kept apart</h3>
+      <dl class="fields"><div><dt>Epimetheus</dt><dd>Observes. Records a possible fault, only with permission.</dd></div><div><dt>Asclepius</dt><dd>Investigates and proposes. Cannot approve.</dd></div><div><dt>Prometheus</dt><dd>Adapts permitted, reversible preferences for one person.</dd></div><div><dt>Icarus</dt><dd>Tries ideas in isolation. Nothing it makes is released automatically.</dd></div></dl>
+      <p>All four are research concepts. None of them runs in the prototype.</p></div>
+    <p class="onward"><a class="next" href="#research">Next: how we would test it</a></p>
+  </div>
+</section>
+
+<section class="band" id="research" aria-labelledby="research-title">
+  <div class="wrap">
+    <h2 id="research-title">Three studies worth supporting</h2>
+    <p class="intro">Each one asks a question whose answer could be no. They build on each other, and each can stop the next.</p>
+    <div class="studies">
+      <article><h3>Foundation</h3><p class="q">Does she remember, forget and stay private when she should?</p><p class="stop"><strong>We stop if</strong> one person’s information ever reaches another.</p>
+        <details><summary>How we would measure it</summary><dl><div class="depth"><dt>Hypothesis</dt><dd>Separate memory, correction and safety steps make fewer mistakes than the same model working alone.</dd></div><div class="depth"><dt>Method</dt><dd>Invented conversations with known right answers, run on the current laptop, against the same model without the extra steps.</dd></div><div><dt>What we would count</dt><dd>Facts recalled correctly, out of all asked. False memories. Missed and unnecessary safety responses. Seconds per reply and peak memory.</dd></div><div><dt>What you would get</dt><dd>A test set anyone can rerun, with its limitations written down.</dd></div><div class="depth"><dt>Main risk</dt><dd>Tests written by the authors miss what the authors miss.</dd></div></dl></details></article>
+      <article><h3>Independent validation</h3><p class="q">Do the results survive people who didn’t build it?</p><p class="stop"><strong>We stop if</strong> success criteria weren’t agreed before the results were seen.</p>
+        <details><summary>How we would measure it</summary><dl><div class="depth"><dt>Hypothesis</dt><dd>The improvement holds on cases the authors have never seen, with no new critical fault.</dd></div><div class="depth"><dt>Method</dt><dd>New cases written by others, and raters who don’t know which version they are reading.</dd></div><div><dt>What we would count</dt><dd>Success and failure out of every case, how often raters disagree, and any new critical fault.</dd></div><div><dt>What you would get</dt><dd>A public report with full counts, including what failed.</dd></div><div class="depth"><dt>Main risk</dt><dd>Too few raters to be sure of small differences. We would say so.</dd></div></dl></details></article>
+      <article><h3>Digital Biology</h3><p class="q">Can guided repair fix a fault without causing another?</p><p class="stop"><strong>We stop if</strong> a repair causes any critical safety or privacy fault.</p>
+        <details><summary>How we would measure it</summary><dl><div class="depth"><dt>Hypothesis</dt><dd>Structured reports lead to more correct repairs in the same review time.</dd></div><div class="depth"><dt>Method</dt><dd>Fictional faults, repaired with and without structured reports, under equal time and computing budgets.</dd></div><div><dt>What we would count</dt><dd>Correct diagnoses, faults that came back, new faults caused, unneeded repairs, and reviewer time.</dd></div><div><dt>What you would get</dt><dd>Evidence on whether the idea deserves to go further, whichever way it points.</dd></div><div class="depth"><dt>Main risk</dt><dd>A tidy report can make a wrong diagnosis more convincing.</dd></div></dl></details></article>
+    </div>
+    <section class="frontier" aria-labelledby="frontier-title">
+      <h3 id="frontier-title">Where the research frontier is</h3>
+      <p class="intro">Four zones, from what the prototype does now to what she can’t do. Open an item for its limits, and for a question a supporter could help answer.</p>
+      <div class="zones">
+        <section class="zone z1"><h4>Working in the prototype</h4><p class="tag">Tested only by the people building it</p>
+          <details><summary>Keeping what someone asked her to keep</summary><p>Notes can be saved, corrected and removed.</p><p class="but">She finds notes by matching words, so she can miss one phrased differently.</p><p class="ask">Worth measuring: of all the facts asked for, how many come back right, and how many were never said?</p></details>
+          <details><summary>Knowing when something was said</summary><p>She has a clock and the latest part of the conversation.</p><p class="but">She doesn’t see the whole conversation, only the recent part.</p><p class="ask">Worth measuring: how often do “yesterday” and “last week” land on the right day?</p></details></section>
+        <section class="zone z2"><h4>Being evaluated</h4><p class="tag">Partly built, and still making mistakes</p>
+          <details><summary>Checking a reply before it is sent</summary><p>Every draft is checked for honesty, privacy and safety.</p><p class="but">The checks miss things. They are no substitute for a person or an emergency service.</p><p class="ask">Worth measuring: missed safety responses and unnecessary ones, out of every case.</p></details>
+          <details><summary>Believing a correction</summary><p>“No, that’s not it” should count for more than her own guess.</p><p class="but">A correction changes the conversation. It doesn’t change the software.</p><p class="ask">Worth measuring: corrections honoured, out of all corrections given.</p></details>
+          <details><summary>Keeping a guess labelled as a guess</summary><p>She should hold more than one reading, and say which parts are guesses.</p><p class="but">She can guess wrong, or miss that there was anything to guess.</p><p class="ask">Worth measuring: wrong guesses stated as fact, out of all replies that contained a guess.</p></details></section>
+        <section class="zone z3"><h4>Proposed</h4><p class="tag">Designed on paper, not started</p>
+          <details><summary>Guided repair</summary><p>Software would describe a recurring fault and suggest a fix. <a href="#repair">See the repair chamber</a>.</p><p class="but">It hasn’t been built, and the idea may not work.</p><p class="ask">Worth measuring: faults fixed against new faults caused.</p></details>
+          <details><summary>Testing by outsiders</summary><p>New cases from people who didn’t build her, judged without knowing which version is which.</p><p class="but">Until this happens, every result is the builders’ own.</p><p class="ask">Worth measuring: how much of the improvement is left?</p></details></section>
+        <section class="zone z4"><h4>Beyond her today</h4><p class="tag">Not claimed anywhere in this project</p>
+          <details><summary>Feeling anything</summary><p>She can write about feelings. Nothing here shows that she has them.</p><p class="ask">Worth measuring: how often do people assume that she does?</p></details>
+          <details><summary>Knowing how you feel</summary><p>A sentence is thin evidence. She can guess and ask, and that is all.</p><p class="ask">Worth measuring: do people trust a guess more than they should?</p></details>
+          <details><summary>Standing in for a person</summary><p>She isn’t a therapist, a clinician or an emergency service.</p><p class="ask">Worth measuring: does she say so when it matters?</p></details></section>
+      </div>
+      <p class="fig">How we test is public: <a href="https://github.com/ogunmefun/Project-Ouroboros-Research/blob/main/research/METHODOLOGY.md" rel="noreferrer">our methodology notes</a>.</p>
+    </section>
+
+    <section class="evolution" aria-labelledby="evolution-title">
+      <h3 id="evolution-title">The evolution of Alexandria</h3>
+      <p class="intro">Only what the public can check has a date. Plans don’t get one.</p>
+      <ol class="timeline">
+        <li><details><summary><span class="when">Before it was public</span><strong>A private prototype</strong></summary><p>A text companion running on one ordinary laptop. Its code and tests aren’t public, so take this one on trust.</p></details></li>
+        <li><details><summary><span class="when">December 16, 2026</span><strong>The research goes public</strong></summary><p>Research questions, methods and ways to contribute, open to anyone. <a href="https://github.com/ogunmefun/Project-Ouroboros-Research/commits/main/" rel="noreferrer">Check the public history</a></p></details></li>
+        <li><details><summary><span class="when">December 25, 2026</span><strong>The guided preview opens</strong></summary><p>Four short experiences, every reply written in advance, no AI running. <a href="index.html">Try it</a> or <a href="https://github.com/ogunmefun/Project-Ouroboros-Research/blob/main/PREVIEW.md" rel="noreferrer">read the announcement</a></p></details></li>
+        <li><details><summary><span class="when">December 26, 2026</span><strong>This exhibit is built for review</strong></summary><p>A candidate, checked by its makers and sent for review. It shows ideas and proves none of them.</p></details></li>
+        <li class="plan"><details><summary><span class="when">Planned, no date</span><strong>Safer foundations</strong></summary><p>Repair known faults in how she handles safety, then have someone else check the repair.</p></details></li>
+        <li class="plan"><details><summary><span class="when">Planned, no date</span><strong>A test set anyone can rerun</strong></summary><p>The first of the three studies above, published with its failures.</p></details></li>
+        <li class="plan"><details><summary><span class="when">Only if the first two hold up</span><strong>The repair experiment</strong></summary><p>The third study. Nothing about it has been demonstrated.</p></details></li>
+      </ol>
+    </section>
+
+    <div class="cols support">
+      <div><h3>What support could make possible</h3><ul><li>Paid time for independent reviewers and raters</li><li>Neuroscience and accessibility review of work like this page</li><li>Testing on the ordinary computers people own</li><li>Public test sets others can reuse</li></ul><p>The plan assumes no new hardware and no paid AI services.</p></div>
+      <div><h3>What exists today</h3><ul><li>A private prototype and its test suites, still finding faults</li><li>This exhibit and a <a href="index.html">scripted preview</a></li><li>Public research notes</li></ul><p>No results, partners or funding are claimed. The repair research hasn’t begun.</p></div>
+    </div>
+    <p class="links"><a class="go" href="https://github.com/ogunmefun/Project-Ouroboros-Research" rel="noreferrer">Read the public research</a><a href="https://github.com/ogunmefun" rel="noreferrer">Contact through the founder’s GitHub</a></p>
+  </div>
+</section>
+
+<section class="band" id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <h2 id="evidence-title">What is known, and what isn’t</h2>
+    <dl class="fields kinds"><div><dt>Published science</dt><dd>What the brain regions do, and that emotions aren’t each housed in one place.</dd></div><div><dt>Our illustration</dt><dd>Which regions light up for each sentence. They are plausible examples, not measurements.</dd></div><div><dt>Our comparison</dt><dd>Any likeness between brain and software. No software function here equals a brain region. A true digital twin exchanges data with the real thing it models. This doesn’t.</dd></div><div><dt>Our proposal</dt><dd>The Digital Genome and the repair process. Neither has been built or tested.</dd></div></dl>
+    <h3>Sources</h3>
+    <ol class="sources">
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4329228/" rel="noreferrer">Lindquist et al. 2012, The brain basis of emotion</a>. Finds little evidence that each emotion has its own region.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5534266/" rel="noreferrer">Pessoa 2017, A network model of the emotional brain</a>. Emotion as large networks interacting.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6032992/" rel="noreferrer">Uddin et al. 2017, Structure and function of the human insula</a>.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3055449/" rel="noreferrer">Haber &amp; Knutson 2010, The reward circuit</a>. Ventral striatum.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6090091/" rel="noreferrer">Bubb et al. 2018, The cingulum bundle</a>. Cingulate position and roles.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3244208/" rel="noreferrer">Ray &amp; Zald 2012, Anatomical insights into the interaction of emotion and cognition in the prefrontal cortex</a>.</li>
+      <li><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-4-the-brain-structure-and-function" rel="noreferrer">OpenStax, Introduction to Behavioral Neuroscience 1.4</a>. General anatomy.</li>
+      <li><a href="https://nba.uth.tmc.edu/neuroscience/s4/chapter06.html" rel="noreferrer">UTHealth Neuroscience Online, The amygdala</a>. Its position beside the hippocampus.</li>
+      <li id="s-gene"><a href="https://www.genome.gov/genetics-glossary/Gene-Therapy" rel="noreferrer">National Human Genome Research Institute, Gene therapy</a>.</li>
+      <li><a href="https://www.nationalacademies.org/read/26894/chapter/3" rel="noreferrer">National Academies 2024, Foundational research gaps for digital twins</a>.</li>
+    </ol>
+    <p>The sources support the biology only, and none of these institutions is connected with this project. No neuroscientist has reviewed this page yet, and it isn’t for clinical use.</p>
+    <h3 id="credits">Credits</h3>
+    <p>The 3D human brain is adapted from <a href="https://brainder.org/brain-for-blender" rel="noreferrer">Brain for Blender</a> by Anderson Winkler, licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>. We joined its pieces, grouped its areas, reduced its detail and shaded its grooves. The network’s outline comes from the same model. Both adapted files keep that licence. Its author has no connection with this project.</p>
+    <p>It shows one person’s brain, and every brain differs. The areas were labelled by software. If 3D isn’t available, the page shows two original drawings instead, whose folds are only a pattern.</p>
+    <p>The music is <cite>The Imperfect Architect: Echoes</cite>, an original instrumental made for this project with an AI music tool. It plays only if you ask.</p>
+    <p>Founded and directed by Ademide Ogunmefun.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="motto">Never complete. Always becoming.</p><p>This page is static. It has no sign-in, asks for no text, and doesn’t store or send what you choose.</p><p><a class="next" href="index.html">Return to the pond, where this began</a></p></div>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="serpent" viewBox="0 0 400 200">
+<path class="s-body" d="M280.3 49.0L288.0 52.6L295.6 56.7L303.0 61.1L310.2 66.0L317.2 71.2L323.8 76.8L330.2 82.8L336.2 89.2L341.9 95.9L347.2 102.9L352.1 110.2L356.5 117.8L360.6 125.7L364.1 133.7L367.2 142.0L369.9 150.4L372.2 159.0L374.0 167.6L375.4 176.3L376.4 185.1L376.9 193.9L377.0 202.7L376.6 211.6L375.8 220.3L374.6 229.1L372.9 237.8L370.8 246.3L368.3 254.8L365.4 263.1L362.0 271.3L358.3 279.3L354.1 287.1L349.6 294.6L344.7 302.0L339.4 309.1L333.8 315.9L327.8 322.4L321.6 328.6L315.0 334.5L308.2 340.1L301.0 345.3L293.7 350.2L286.1 354.7L278.2 358.8L270.2 362.5L262.0 365.8L253.7 368.7L245.2 371.1L236.6 373.2L227.9 374.8L219.2 376.0L210.4 376.7L201.6 377.0L192.7 376.9L183.9 376.2L175.2 375.1L166.5 373.6L157.9 371.6L149.4 369.2L141.1 366.4L132.9 363.1L124.9 359.4L117.1 355.3L109.6 350.9L102.3 346.0L95.2 340.8L88.5 335.3L82.0 329.4L75.8 323.2L70.0 316.7L64.5 310.0L59.4 302.9L54.6 295.7L50.2 288.2L46.2 280.5L42.6 272.6L39.4 264.6L36.6 256.4L34.3 248.1L32.3 239.7L30.8 231.3L29.8 222.8L29.1 214.2L28.9 205.7L29.1 197.1L29.8 188.6L30.9 180.2L32.4 171.8L34.3 163.6L36.6 155.5L39.3 147.5L42.5 139.6L46.0 132.0L49.9 124.5L54.1 117.3L58.7 110.3L63.6 103.6L68.9 97.1L74.4 91.0L80.3 85.1L86.4 79.5L92.8 74.3L99.4 69.4L106.3 64.8L113.3 60.7L120.6 56.8L128.0 53.4L135.6 50.3L143.2 47.7L151.0 45.4L158.9 43.6L166.8 42.1L174.8 41.0L182.8 40.4L190.8 40.1L198.8 40.3L206.8 40.5L214.7 41.1L222.6 42.0L230.5 43.3L229.8 46.5L222.1 45.2L214.4 44.3L206.6 43.7L198.8 43.7L191.0 44.4L183.3 45.4L175.7 46.9L168.2 48.7L160.8 50.8L153.5 53.3L146.4 56.2L139.5 59.4L132.7 63.0L126.1 66.8L119.8 71.0L113.7 75.5L107.8 80.2L102.2 85.3L96.8 90.5L91.8 96.1L87.0 101.8L82.5 107.8L78.3 114.0L74.5 120.4L71.0 126.9L67.8 133.6L65.0 140.4L62.5 147.3L60.3 154.3L58.5 161.4L57.1 168.6L56.0 175.8L55.3 183.1L54.9 190.3L54.9 197.6L55.3 204.8L56.0 212.0L57.0 219.1L58.4 226.2L60.2 233.1L62.3 240.0L64.7 246.7L67.4 253.3L70.5 259.8L73.8 266.0L77.5 272.1L81.4 278.0L85.6 283.7L90.1 289.2L94.9 294.4L99.9 299.4L105.1 304.1L110.5 308.5L116.1 312.7L122.0 316.6L128.0 320.2L134.1 323.5L140.4 326.5L146.9 329.2L153.4 331.5L160.1 333.6L166.8 335.3L173.6 336.7L180.5 337.7L187.4 338.5L194.3 338.9L201.2 339.0L208.2 338.8L215.1 338.2L221.9 337.3L228.8 336.0L235.5 334.4L242.2 332.5L248.7 330.2L255.1 327.6L261.4 324.7L267.6 321.5L273.6 317.9L279.3 314.1L284.9 310.0L290.3 305.7L295.5 301.0L300.4 296.1L305.1 291.0L309.5 285.7L313.6 280.1L317.5 274.3L321.0 268.4L324.3 262.3L327.2 256.0L329.9 249.6L332.2 243.0L334.2 236.4L335.8 229.7L337.1 222.8L338.1 216.0L338.7 209.1L339.0 202.1L338.9 195.2L338.5 188.3L337.7 181.4L336.7 174.6L335.2 167.8L333.4 161.1L331.3 154.5L328.9 148.0L326.2 141.6L323.3 135.3L320.0 129.1L316.6 123.1L312.9 117.2L308.9 111.4L304.7 105.8L300.2 100.3L295.5 95.0L290.5 90.0L285.3 85.1L279.8 80.5L274.0 76.1L268.1 72.0Z"/>
+<path class="s-scale" d="M291.5 86.7Q297.9 86.6 296.8 80.1M296.8 80.1Q303.5 80.2 302.1 73.6M302.1 73.6Q309.0 73.8 307.4 67.0M298.6 93.7Q305.3 93.9 304.7 87.2M304.7 87.2Q311.5 87.6 310.7 80.7M310.7 80.7Q317.8 81.3 316.8 74.2M305.4 101.3Q312.2 101.9 312.2 94.9M312.2 94.9Q319.2 95.8 318.9 88.6M318.9 88.6Q326.2 89.7 325.7 82.3M311.8 109.3Q318.7 110.4 319.3 103.3M319.3 103.3Q326.4 104.6 326.7 97.2M326.7 97.2Q334.1 98.8 334.2 91.2M317.8 117.9Q324.7 119.4 325.9 112.3M325.9 112.3Q333.0 114.1 334.0 106.6M334.0 106.6Q341.3 108.7 342.1 101.0M323.2 126.9Q330.2 129.0 331.9 121.8M331.9 121.8Q339.0 124.1 340.6 116.7M340.6 116.7Q347.9 119.3 349.2 111.5M328.1 136.4Q335.0 138.9 337.3 131.8M337.3 131.8Q344.3 134.7 346.4 127.3M346.4 127.3Q353.6 130.5 355.6 122.8M332.5 146.2Q339.1 149.2 342.0 142.3M342.0 142.3Q348.8 145.7 351.5 138.4M351.5 138.4Q358.4 142.1 361.0 134.6M336.1 156.2Q342.5 159.8 345.9 153.1M345.9 153.1Q352.4 157.0 355.7 150.0M355.7 150.0Q362.3 154.2 365.4 146.8M339.0 166.6Q345.2 170.6 349.0 164.2M349.0 164.2Q355.2 168.5 359.0 161.8M359.0 161.8Q365.3 166.5 369.0 159.4M341.1 177.1Q347.0 181.5 351.3 175.4M351.3 175.4Q357.1 180.2 361.4 173.8M361.4 173.8Q367.3 179.0 371.5 172.1M342.5 187.7Q347.9 192.6 352.7 186.8M352.7 186.8Q358.2 192.1 362.9 186.0M362.9 186.0Q368.4 191.6 373.1 185.1M343.0 198.4Q348.1 203.7 353.2 198.3M353.2 198.3Q358.3 203.9 363.5 198.2M363.5 198.2Q368.6 204.2 373.8 198.1M52.3 202.2Q48.8 197.6 45.3 202.3M45.3 202.3Q41.8 197.5 38.3 202.4M38.3 202.4Q34.8 197.4 31.3 202.5M52.1 192.7Q49.0 187.9 45.3 192.3M45.3 192.3Q42.3 187.4 38.5 192.0M38.5 192.0Q35.5 186.9 31.8 191.7M52.6 183.2Q49.9 178.4 46.0 182.5M46.0 182.5Q43.4 177.4 39.5 181.8M39.5 181.8Q36.9 176.5 33.0 181.0M53.6 173.9Q51.3 169.0 47.4 172.8M47.4 172.8Q45.1 167.7 41.1 171.7M41.1 171.7Q38.9 166.4 34.8 170.6M55.2 164.8Q53.4 159.7 49.3 163.3M49.3 163.3Q47.4 158.1 43.3 161.9M43.3 161.9Q41.5 156.5 37.3 160.4M57.4 155.8Q55.9 150.8 51.7 154.1M51.7 154.1Q50.3 148.8 46.0 152.3M46.0 152.3Q44.6 146.9 40.3 150.5M60.1 147.1Q59.0 142.0 54.7 145.1M54.7 145.1Q53.7 139.9 49.3 143.1M49.3 143.1Q48.4 137.7 44.0 141.0M63.2 138.6Q62.5 133.6 58.2 136.4M58.2 136.4Q57.5 131.2 53.1 134.1M53.1 134.1Q52.6 128.8 48.1 131.9M66.8 130.5Q66.5 125.5 62.1 128.0M62.1 128.0Q61.9 122.9 57.4 125.6M57.4 125.6Q57.2 120.3 52.7 123.1M70.9 122.6Q70.9 117.7 66.5 120.0M66.5 120.0Q66.6 115.0 62.1 117.4M62.1 117.4Q62.3 112.2 57.8 114.7M75.3 115.0Q75.7 110.3 71.3 112.3M71.3 112.3Q71.8 107.4 67.3 109.5M67.3 109.5Q67.8 104.6 63.3 106.8M80.2 107.8Q80.9 103.2 76.5 105.0M76.5 105.0Q77.3 100.2 72.8 102.1M72.8 102.1Q73.6 97.3 69.1 99.3M85.3 101.0Q86.4 96.5 82.0 98.1M82.0 98.1Q83.1 93.5 78.6 95.2M78.6 95.2Q79.8 90.5 75.3 92.3M90.8 94.5Q92.1 90.2 87.8 91.6M87.8 91.6Q89.2 87.2 84.8 88.6M84.8 88.6Q86.2 84.2 81.7 85.7M96.6 88.4Q98.2 84.3 93.9 85.4M93.9 85.4Q95.5 81.3 91.2 82.5M91.2 82.5Q92.9 78.2 88.4 79.6M102.6 82.7Q104.5 78.7 100.2 79.8M100.2 79.8Q102.1 75.8 97.8 76.8M97.8 76.8Q99.8 72.8 95.4 73.9M108.9 77.3Q111.0 73.6 106.8 74.5M106.8 74.5Q108.9 70.7 104.7 71.6M104.7 71.6Q106.9 67.8 102.5 68.7M115.4 72.4Q117.7 68.9 113.5 69.6M113.5 69.6Q115.9 66.1 111.7 66.8M111.7 66.8Q114.1 63.3 109.8 64.0M122.0 67.9Q124.5 64.7 120.4 65.2M120.4 65.2Q123.0 61.9 118.8 62.5M118.8 62.5Q121.4 59.2 117.2 59.8M128.8 63.8Q131.5 60.8 127.5 61.2M127.5 61.2Q130.2 58.2 126.1 58.6M126.1 58.6Q128.9 55.5 124.7 56.0M135.7 60.0Q138.5 57.3 134.6 57.6M134.6 57.6Q137.4 54.8 133.5 55.1M133.5 55.1Q136.4 52.3 132.3 52.6M142.7 56.7Q145.6 54.2 141.8 54.4M141.8 54.4Q144.8 51.9 140.9 52.0M140.9 52.0Q143.9 49.5 139.9 49.7M149.8 53.7Q152.8 51.5 149.1 51.6M149.1 51.6Q152.1 49.3 148.3 49.4M148.3 49.4Q151.4 47.2 147.6 47.2M156.9 51.1Q160.0 49.2 156.3 49.2M156.3 49.2Q159.5 47.2 155.8 47.2M155.8 47.2Q159.0 45.2 155.2 45.2"/>
+<path class="s-belly" d="M277.6 72.9L283.4 77.1L288.8 81.5L294.1 86.1L299.2 91.0L304.0 96.0L308.6 101.3L312.9 106.7L317.0 112.3L320.8 118.1L324.4 124.0L327.7 130.1L330.8 136.2L333.6 142.5L336.2 148.9L338.5 155.4L340.4 162.0L342.1 168.7L343.4 175.5L344.4 182.3L345.1 189.2L345.4 196.1L345.4 203.0L345.1 209.9L344.5 216.7L343.5 223.5L342.3 230.3L340.7 237.0L338.8 243.6L336.5 250.2L334.0 256.6L331.2 262.9L328.0 269.0L324.6 275.0L320.9 280.8L317.0 286.5L312.7 291.9L308.3 297.1L303.5 302.2L298.6 307.0L293.4 311.5L288.0 315.8L282.4 319.8L276.7 323.6L270.7 327.1L264.6 330.3L258.4 333.2L252.0 335.8L245.5 338.2L238.9 340.2L232.2 341.8L225.5 343.2L218.7 344.3L211.8 345.0L204.9 345.4L198.0 345.4L191.1 345.2L184.3 344.6L177.4 343.8L170.6 342.6L163.9 341.1L157.2 339.3L150.6 337.2L144.2 334.8L137.8 332.1L131.6 329.1L125.5 325.8L119.5 322.2L113.8 318.3L108.2 314.2L102.8 309.8L97.6 305.2L92.7 300.3L87.9 295.2L83.4 289.9L79.2 284.3L75.2 278.6L71.5 272.6L68.1 266.5L64.9 260.3L62.1 253.9L59.5 247.3L57.3 240.7L55.4 233.9L53.7 227.0L52.4 220.1L51.5 213.1L50.8 206.1L50.5 199.0L50.6 191.9L50.9 184.8L51.6 177.7L52.7 170.7L54.0 163.7L55.7 156.8L57.7 149.9L60.1 143.2L62.7 136.5L65.7 130.0L69.0 123.6L72.6 117.3L76.5 111.3L80.6 105.4L85.1 99.7L89.8 94.2L94.8 88.9L100.0 83.9L105.5 79.1L111.2 74.6L117.1 70.3L123.2 66.3L129.5 62.6L136.0 59.2L142.7 56.1L149.5 53.3L156.4 50.9L163.5 48.7L170.6 46.9L177.9 45.4L185.2 44.3L192.6 43.5"/>
+<path class="s-rim" d="M279.4 50.6L286.8 54.2L294.1 58.1L301.2 62.4L308.0 67.0L314.6 72.1L321.0 77.4L327.1 83.1L332.9 89.2L338.4 95.5L343.5 102.2L348.3 109.1L352.7 116.3L356.7 123.7L360.2 131.4L363.4 139.2L366.1 147.2L368.5 155.3L370.5 163.5L372.0 171.8L373.2 180.1L374.0 188.5L374.3 196.9L374.3 205.4L373.8 213.8L372.9 222.2L371.6 230.5L370.0 238.8L367.9 247.0L365.4 255.0L362.6 263.0L359.3 270.8L355.7 278.4L351.7 285.8L347.4 293.1L342.7 300.1L337.7 306.9L332.4 313.4L326.8 319.7L320.8 325.7L314.6 331.4L308.1 336.8L301.4 341.8L294.4 346.6L287.2 351.0L279.8 355.0L272.2 358.7L264.4 362.0L256.5 364.9L248.5 367.5L240.3 369.6L232.1 371.4L223.7 372.7L215.4 373.7L206.9 374.2L198.5 374.3L190.1 374.1L181.7 373.3L173.3 372.2L165.0 370.6L156.8 368.6L148.8 366.3L140.8 363.5L133.0 360.3L125.4 356.8L118.0 352.9L110.7 348.6L103.7 344.0L97.0 339.1L90.5 333.8L84.2 328.2L78.3 322.4L72.6 316.2L67.3 309.8L62.3 303.1L57.6 296.2L53.3 289.1L49.3 281.8L45.7 274.4L42.5 266.7L39.7 259.0L37.2 251.1L35.1 243.1L33.5 235.0L32.2 226.9L31.3 218.7L30.8 210.5L30.8 202.3L31.1 194.1L31.8 186.0L33.0 177.9L34.5 169.9L36.4 162.0L38.7 154.2L41.3 146.5L44.4 139.0L47.7 131.7L51.5 124.5L55.5 117.6L59.9 110.8L64.7 104.3L69.7 98.1L75.0 92.1L80.6 86.4L86.4 80.9L92.5 75.8L98.8 71.0L105.4 66.5L112.1 62.4L119.0 58.5L126.1 55.1L133.3 52.0L140.7 49.2L148.2 46.8L155.7 44.8L163.4 43.2L171.0 41.9L178.8 41.1L186.5 40.6L194.3 40.4L202.0 40.6"/>
+<path class="s-body" d="M277.5 75.2C259.1 76.2 244.9 69.2 234.0 60.3C226.0 54.3 223.1 51.3 225.0 49.8C228.8 49.0 234.5 51.0 255.3 54.0L285.5 60.2Z"/>
+<path class="s-body" d="M289.7 52.3C280.7 39.8 266.1 33.7 249.5 35.3C236.3 34.9 225.5 34.3 222.2 38.4C220.8 41.1 227.4 43.3 233.5 44.4L255.3 54.0L282.7 65.5Z"/>
+<path class="s-rim" d="M269.4 40.0Q259.0 34.4 248.1 37.9"/>
+<circle class="s-eye" cx="256.6" cy="40.9" r="3.6"/><circle class="s-body" cx="256.6" cy="40.9" r="1.5"/><circle class="s-scale" cx="230.9" cy="38.8" r=".8"/>
+</symbol><symbol id="hills" viewBox="0 0 1200 200" preserveAspectRatio="none">
+<path class="h-far" d="M0 118C90 96 150 60 236 74C318 88 352 118 430 104C520 88 566 36 662 48C742 58 780 104 858 98C948 92 1010 58 1088 70C1138 78 1172 92 1200 88V200H0Z"/>
+<path class="h-mid" d="M0 150C104 128 176 138 262 150C372 166 452 142 556 146C668 150 742 170 846 156C956 142 1042 122 1200 136V200H0Z"/>
+<path class="h-near" d="M0 160C76 146 150 168 236 182C330 194 420 192 520 195L700 196C820 194 900 188 992 176C1078 164 1140 158 1200 164V200H0Z"/>
+</symbol></defs></svg>
+<div class="dawn" aria-hidden="true"><i class="sun"></i><svg class="hills"><use href="#hills"/></svg><i class="water"></i><i class="path"></i><svg class="serpent down" viewBox="0 0 400 200"><use href="#serpent"/></svg><i class="breaks"></i><svg class="serpent up" viewBox="0 0 400 200"><use href="#serpent"/></svg></div></footer>
+</body>
+</html>
