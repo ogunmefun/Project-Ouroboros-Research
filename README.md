@@ -16,6 +16,8 @@ Alexandria is an independent research project exploring what a persistent, conte
 
 [**Meet Alexandria →**](ALEXANDRIA.md) · [**About the preview and exhibit →**](PREVIEW.md) · [**Research overview →**](research/OVERVIEW.md)
 
+**[Read the research prospectus →](RESEARCH_BRIEF.md)** Five research questions, proposed evaluation criteria, local-first hardware constraints, evidence and limitations, and our staged research roadmap. A public snapshot for researchers, reviewers and curious visitors.
+
 ## The three things to know
 
 | | |
