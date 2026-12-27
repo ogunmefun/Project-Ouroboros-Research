@@ -6,20 +6,22 @@
 
 ## A glimpse of what comes next
 
-**Christmas Day · December 25, 2026**
+**Opened Christmas Day, December 25, 2026 · Digital Biology exhibit added December 26, 2026**
 
 Alexandria is an independent research project exploring what a persistent, context-aware AI companion could become. Rather than starting from the assumption that a conversation ends when a window closes, the project asks how a system might carry forward meaningful context, recognize uncertainty, learn from corrections, and respond with greater continuity.
 
 **[Open the interactive preview →](https://ogunmefun.github.io/Project-Ouroboros-Research/)** It is a short, guided demonstration: every reply was written in advance, and no AI is running. This repository is its official public home.
 
-[**Meet Alexandria →**](ALEXANDRIA.md) · [**Christmas Day preview →**](PREVIEW.md) · [**Research overview →**](research/OVERVIEW.md)
+**[Explore Digital Biology →](https://ogunmefun.github.io/Project-Ouroboros-Research/brain.html)** An exhibit about our research question: could software learn to repair itself? Turn a 3D human brain beside a map of Alexandria's design, then [see how a repair could work](https://ogunmefun.github.io/Project-Ouroboros-Research/brain.html#repair). The repair process is a proposal. It hasn't been built.
+
+[**Meet Alexandria →**](ALEXANDRIA.md) · [**About the preview and exhibit →**](PREVIEW.md) · [**Research overview →**](research/OVERVIEW.md)
 
 ## The three things to know
 
 | | |
 | :--- | :--- |
 | **What Alexandria is today** | A local, experimental text-based research prototype. Foundational memory, correction and temporal context are being developed and evaluated alongside broader conversational behavior. |
-| **What visitors can experience** | A guided, interactive browser preview using fictional scenarios. It is designed to illustrate the research vision rather than offer unrestricted live chat. |
+| **What visitors can experience** | A guided, interactive browser preview using fictional scenarios, and a Digital Biology exhibit that compares published brain science with Alexandria's design. Both illustrate the research vision rather than offer unrestricted live chat. |
 | **What Alexandria could become** | A more continuous and adaptable companion with better long-term context, natural conversation, transparent uncertainty, and meaningful user control. This is a direction for research, not a promise of released functionality. |
 
 ## Why this project exists
@@ -58,6 +60,6 @@ Contributors should use the designated task branch, complete research checkpoint
 
 **Founded and directed by [Ademide Ogunmefun](https://github.com/ogunmefun).**
 
-Public research and preview materials are separate from Alexandria's private implementation. This repository does not release the core runtime, private conversations, credentials or confidential test materials. The interactive preview uses original public-safe presentation code and fictional examples.
+Public research and preview materials are separate from Alexandria's private implementation. This repository does not release the core runtime, private conversations, credentials or confidential test materials. The interactive preview uses original public-safe presentation code and fictional examples. The exhibit's 3D brain is adapted from *Brain for Blender* by Anderson Winkler, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); see the [asset credits](docs/assets/README.md).
 
 *Research first. Evidence before claims. Progress without pretending to be finished.*
