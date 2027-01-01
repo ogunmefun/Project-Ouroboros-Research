@@ -51,7 +51,8 @@ html:not([data-newyear]) .ny { display: none !important; }
 html:not([data-light="newyear"]) #scene .ny { opacity: 0; }
 /* A soft shade behind the words, so a burst never makes them hard to read. */
 [data-newyear] .hero-text { position: relative; background: none; padding: 0; }
-[data-newyear] .hero-text::before { content: ""; position: absolute; inset: -60px -70px; z-index: -1; background: radial-gradient(closest-side, #050718b8 45%, transparent); }
+[data-newyear] .hero-text::before { content: ""; position: absolute; inset: -60px -70px; z-index: -1; background: radial-gradient(closest-side, #050718b8 45%, transparent); animation: ny-in 1.6s ease-in both; } /* arrives with the dark */
+@keyframes ny-in { from { opacity: 0; } }
 /* Phones: her name, then the ring with nothing over it. The lanterns wait just below. */
 @media (max-width: 760px) {
   [data-newyear] #scene { --h: 68%; --sw: min(32cqh, 74cqw); }
