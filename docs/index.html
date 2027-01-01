@@ -11,7 +11,9 @@
   <meta name="theme-color" content="#fbf7f2">
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="newyear.css">
   <script type="module" src="ui.js"></script>
+  <script type="module" src="newyear.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,11 +60,21 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-text">
         <h1 id="hero-title">Alexandria</h1>
-        <p class="lead">What if intelligence could remember, adapt, and learn from its own mistakes?</p>
+        <p class="ny ny-hello">Happy New Year, 2027</p>
+        <p class="lead ny">The circle closes, and a new one opens.</p>
+        <p class="lead not-ny">What if intelligence could remember, adapt, and learn from its own mistakes?</p>
         <p class="sub">An exploration of the future of software, inspired by the complexity of the human mind.</p>
-        <p class="actions"><a class="button" href="#experience">Meet Alexandria</a><a class="button quiet" href="brain.html">Explore Digital Biology</a></p>
-        <p class="route"><a href="brain.html#repair">See how a repair could work</a></p>
-        <p class="note">A guided demonstration. Every reply here was written in advance.</p>
+        <p class="actions ny"><button type="button" class="button" data-scenario="newyear">Celebrate with her</button><a class="button quiet" href="#experience">Meet Alexandria</a></p>
+        <p class="ny ny-note">Every reply here was written in advance.</p>
+        <div class="ny ny-lanterns" role="group" aria-labelledby="ny-for">
+          <p id="ny-for">Light a lantern for</p>
+          <div class="ny-row"><button type="button" data-lantern="behind">what I’m leaving behind</button><button type="button" data-lantern="miss">someone I miss</button><button type="button" data-lantern="next">what comes next</button></div>
+          <p class="ny-said" id="ny-said" role="status"></p>
+          <div class="ny-row ny-show"><button type="button" id="ny-again">Count down again</button><button type="button" id="ny-sound" aria-pressed="false">Turn sound on</button><a href="brain.html#repair">See how a repair could work</a></div>
+        </div>
+        <p class="actions not-ny"><a class="button" href="#experience">Meet Alexandria</a><a class="button quiet" href="brain.html">Explore Digital Biology</a></p>
+        <p class="route not-ny"><a href="brain.html#repair">See how a repair could work</a></p>
+        <p class="note not-ny">A guided demonstration. Every reply here was written in advance.</p>
       </div>
     </section>
 
@@ -124,7 +136,7 @@
         <div class="compare" role="table" aria-label="This page compared with the research prototype">
           <div role="row" class="row headrow"><span role="columnheader">Idea</span><span role="columnheader">On this page</span><span role="columnheader">In the research prototype</span></div>
           <div role="row" class="row"><strong role="rowheader">Memory and correction</strong><span role="cell" data-l="On this page">Scripted. Your choices change what she recalls until you start again.</span><span role="cell" data-l="In the prototype"><b class="st built">Prototype today</b> She keeps notes only when asked, and you can list, correct or remove them. Removing a note doesn’t yet erase the chat it came from.</span></div>
-          <div role="row" class="row"><strong role="rowheader">A sense of time</strong><span role="cell" data-l="On this page">Scripted. No clock is read and no time passes.</span><span role="cell" data-l="In the prototype"><b class="st built">Prototype today</b> She can be given the current date and time from a trusted clock.</span></div>
+          <div role="row" class="row"><strong role="rowheader">A sense of time</strong><span role="cell" data-l="On this page">Scripted. No clock is read in her conversations and no time passes.</span><span role="cell" data-l="In the prototype"><b class="st built">Prototype today</b> She can be given the current date and time from a trusted clock.</span></div>
           <div role="row" class="row"><strong role="rowheader">Uncertainty</strong><span role="cell" data-l="On this page">Scripted. She gives a tentative view, then asks for what’s missing.</span><span role="cell" data-l="In the prototype"><b class="st testing">In research</b> Guesses about how you feel stay open to correction. How well that works is still being measured.</span></div>
           <div role="row" class="row"><strong role="rowheader">Weighing decisions, adapting tone</strong><span role="cell" data-l="On this page">Scripted. The delivery changes and the judgment doesn’t.</span><span role="cell" data-l="In the prototype"><b class="st testing">In research</b> Built and being tested offline. Not part of any release.</span></div>
           <div role="row" class="row"><strong role="rowheader">Continuity over months</strong><span role="cell" data-l="On this page">Scripted, as a picture of the goal.</span><span role="cell" data-l="In the prototype"><b class="st concept">Future concept</b> Not available today.</span></div>

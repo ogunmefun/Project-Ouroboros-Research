@@ -91,7 +91,31 @@ function future() {
           step("Let’s set the open mic aside. You can keep playing just for yourself, or leave the guitar in its case for a while.")))));
 }
 
+// Offered only while newyear.js is running.
+function newyear() {
+  return step("Happy New Year. The circle’s closed and the next one is wide open. What shall we do first?",
+    option("toast", "Make a toast.", () =>
+      step("To everything that went wrong and taught you something. And to the one thing that went right for no reason at all. Your turn.",
+        option("stayed", "To the people who stayed.", () =>
+          step("To them. Now go and tell one of them, while you mean it.")),
+        option("made", "To making it through.", () =>
+          step("That counts. Some years you win, and some years you get to the end. Both deserve the glass.")))),
+    option("resolution", "Help me with a resolution.", () =>
+      step("Happily. Big and shiny, or small enough to keep?",
+        option("big", "Big and shiny.", () =>
+          step("I like the ambition. I don’t like its chances in February. Which part of it could you still do on a bad Tuesday?",
+            option("ten", "Ten minutes a day.", () =>
+              step("Then that’s the resolution. Ten minutes, bad Tuesdays included. Miss one, and you start again on Wednesday.")))),
+        option("small", "Small enough to keep.", () =>
+          step("Good. Pick something you could manage on a bad Tuesday, then don’t improve it until March.")))),
+    option("watch", "Just watch the fireworks with me.", () =>
+      step("Gladly. I’ll keep quiet for the good ones.",
+        option("good", "That was a good one.", () =>
+          step("That was a very good one. Happy New Year.")))));
+}
+
 export const scenarios = Object.freeze({
+  newyear: Object.freeze({ title: "Midnight by the pond", kind: "guided", start: newyear }),
   memory: Object.freeze({ title: "The remembered detail", kind: "guided", start: memory }),
   decision: Object.freeze({ title: "The difficult decision", kind: "guided", start: decision }),
   style: Object.freeze({ title: "The way she responds", kind: "guided", start: style }),

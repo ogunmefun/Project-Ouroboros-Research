@@ -1,0 +1,63 @@
+/* New Year 2027. newyear.js turns this on at midnight in New York on January 1 and off 80 hours
+   later. Every rule needs html[data-newyear], so outside those hours this file changes nothing. */
+html:not([data-newyear]) .ny { display: none !important; }
+
+[data-light="newyear"] { --sky1:#070a1f; --sky2:#191842; --sky3:#5a3558; --wat1:#4a2f55; --wat2:#181a40; --wat3:#060818; --far:#38294f; --mid:#211d42; --near:#111331; --sun:#ffd98a; --glow:#e2a24f; --serp:#0a0d26; --scale:#c79a4e; --rim:#ffe2a3; --reed:#05071a; --sun-y:0%; --stars:1; }
+
+/* Words over a night sky. The page's own colours are swapped here, so its layouts keep working. */
+[data-newyear] .hero { --paper: #0c1030e6; --ink: #fbf2dd; color: var(--ink); text-shadow: 0 1px 3px #050718, 0 0 18px #050718; position: relative; overflow: clip; }
+[data-newyear] .hero .button { color: #14173a; text-shadow: none; }
+[data-newyear] .hero .button.quiet { color: var(--ink); }
+[data-newyear] .hero .button:hover { color: #fff; }
+[data-newyear] .hero :focus-visible { outline-color: #ffd98a; }
+[data-newyear] .hero :is(.not-ny, .sub) { display: none; }
+.ny-hello { font: 600 clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem)/1.15 var(--title); color: #ffd98a; }
+.ny-lanterns { margin-top: 22px; }
+.ny-lanterns > p { font-weight: 600; }
+.ny-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ny-row button { min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1.5px solid #ffd98a; background: #0c1030d9; color: var(--ink); }
+.ny-row button:hover, .ny-row button[aria-pressed="true"] { background: #ffd98a; color: #14173a; }
+.hero .ny-said { font: 1.1875rem/1.4 var(--title); margin-top: 12px; max-width: 27rem; }
+.ny-said:empty { display: none; }
+.ny-note { margin-top: 12px; }
+.ny-said b { font: 600 .9375rem var(--text); color: #ffd98a; display: block; }
+.ny-show { margin-top: 10px; }
+.ny-show a { display: inline-flex; align-items: center; min-height: 44px; }
+.ny-show :is(button, a) { background: none; border: 0; padding: 0 10px 0 0; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.ny-show :is(button, a):hover, .ny-show button[aria-pressed="true"] { background: none; color: #ffd98a; }
+
+/* The sky and its reflection */
+.ny-sky, .ny-water { left: 0; width: 100%; transition: opacity .8s; }
+.ny-sky { top: 0; height: var(--h); }
+.ny-water { top: var(--h); height: calc(100% - var(--h)); opacity: .55; }
+[data-newyear] #scene .sun { opacity: 0; }
+[data-newyear] #scene .path { background: repeating-linear-gradient(#ffd98a 0 2px, transparent 2px 11px); opacity: .3; }
+
+/* The serpent and her reflection make one circle. The year runs round it once and closes it. */
+.ny-ring { left: var(--sx, 68%); top: calc(var(--h) - var(--sw, min(74cqh, 44cqw)) * .5); width: var(--sw, min(74cqh, 44cqw)); height: var(--sw, min(74cqh, 44cqw)); margin-left: calc(var(--sw, min(74cqh, 44cqw)) / -2); overflow: visible; }
+.ny-ring path { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ny-ring .wide { stroke: #ffb64a; stroke-width: 16; opacity: .3; }
+.ny-ring .thin { stroke: #fff0c4; stroke-width: 3.5; }
+.ny-count .ny-ring path { animation: ny-run 5s linear both; }
+.ny-count .ny-ring { animation: none; }
+@keyframes ny-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.still .ny-ring path { animation-play-state: paused; }
+.no-serpent .ny-ring { display: none; }
+.ny-year { left: var(--sx, 68%); bottom: calc(100% - var(--h) + var(--sw, min(74cqh, 44cqw)) * .035); transform: translateX(-50%); font: 600 calc(var(--sw, min(74cqh, 44cqw)) * .2)/1 var(--title); letter-spacing: .01em; font-variant-numeric: lining-nums; color: #ffe9b8; text-shadow: 0 0 .12em #ffb64a, 0 0 .5em #e2893b; }
+.ny-year.mirror { bottom: auto; top: calc(var(--h) + var(--sw, min(74cqh, 44cqw)) * .035); transform: translateX(-50%) scaleY(-.94); opacity: .3; filter: blur(1.5px); }
+.ny-count .ny-year { font-size: calc(var(--sw, min(74cqh, 44cqw)) * .3); }
+
+/* Away from the opening and the New Year conversation, the page's other hours of the day return. */
+html:not([data-light="newyear"]) #scene .ny { opacity: 0; }
+/* A soft shade behind the words, so a burst never makes them hard to read. */
+[data-newyear] .hero-text { position: relative; background: none; padding: 0; }
+[data-newyear] .hero-text::before { content: ""; position: absolute; inset: -60px -70px; z-index: -1; background: radial-gradient(closest-side, #050718b8 45%, transparent); }
+/* Phones: her name, then the ring with nothing over it. The lanterns wait just below. */
+@media (max-width: 760px) {
+  [data-newyear] #scene { --h: 68%; --sw: min(32cqh, 74cqw); }
+  [data-newyear] .hero { padding-top: 22px; }
+  [data-newyear] .hero-text::before { inset: -22px -50px auto; height: 290px; background: linear-gradient(#0507188c 60%, transparent); }
+  .ny-lanterns { margin-top: calc(100svh - 408px); background: #0c1030f2; border: 1px solid #ffd98a66; border-radius: 20px; padding: 14px 16px 12px; }
+}
+@media (max-width: 384px) { [data-newyear] #scene { --h: 75%; --sw: min(25cqh, 74cqw); } } /* The words take more rows here. */
+@media (forced-colors: active) { .ny-row button { border-color: ButtonText; } }

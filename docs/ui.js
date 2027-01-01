@@ -13,6 +13,7 @@ const DETAILS = {
   memory: { light: "dawn", next: "decision", real: "The research prototype can keep a note when asked, then list, correct or remove it. Removing a note doesn’t yet erase the chat it came from." },
   decision: { light: "noon", next: "style", real: "Weighing options and saying what’s unknown is built and being tested offline. It isn’t part of any release." },
   style: { light: "dusk", next: "future", real: "Changing tone on request is built and being tested offline. Guesses about feelings are meant to give way when you correct them." },
+  newyear: { light: "newyear", next: "memory", real: "The prototype can be given the date by a trusted clock. She doesn’t celebrate, or do anything on her own, between conversations." },
   future: { light: "night", next: "memory", real: "Picking up a goal after weeks away isn’t available today. It’s a direction for research, with no date attached." }
 };
 const NAMES = { alex: "Alexandria", visitor: "You" };
@@ -41,7 +42,8 @@ const button = (label, onClick, className) => {
   node.addEventListener("click", onClick);
   return node;
 };
-const setLight = () => { root.dataset.light = state && nearPond ? DETAILS[state.scenarioId].light : "dawn"; };
+const setLight = () => { root.dataset.light = state && nearPond ? DETAILS[state.scenarioId].light : root.dataset.newyear ? "newyear" : "dawn"; };
+addEventListener("newyear", setLight); // newyear.js says when the celebration starts and ends
 
 function addMessage({ speaker, text }) {
   const item = el("li", "", speaker);
@@ -108,6 +110,11 @@ function leave() {
   $("picker").hidden = false;
   setLight();
   const card = document.querySelector(`#picker [data-scenario="${scenarioId}"]`);
+  if (!card) { // the New Year conversation begins at the top of the page
+    scrollTo({ top: 0 });
+    (document.querySelector(root.dataset.newyear ? ".hero [data-scenario]" : ".hero .not-ny a")).focus({ preventScroll: true });
+    return;
+  }
   card.focus({ preventScroll: true });
   // Show the section from its top, or further down if the card in focus would be out of view.
   const header = headerHeight(), gap = 16, box = card.getBoundingClientRect();

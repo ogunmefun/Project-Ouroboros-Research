@@ -30,6 +30,7 @@ Run that from this folder, then open http://127.0.0.1:8000/.
 | `styles.css` | Layout, colour and the four times of day |
 | `ui.js` | Shows the conversations and handles restart and leave |
 | `engine.js`, `scenarios.js` | The scripted conversations |
+| `newyear.js`, `newyear.css` | New Year 2027. Starts itself at midnight in New York on January 1 and ends 80 hours later, on January 4 at 8 AM. Outside those hours the page is as it was. Reads the device's clock, keeps and sends nothing |
 | `assets/seal.svg` | Icon |
 | `brain.html`, `brain.css` | The Synapse Observatory, a research exhibit, and its layout |
 | `brain-data.js` | Every scripted sentence, reply and fictional repair result in the Observatory |
