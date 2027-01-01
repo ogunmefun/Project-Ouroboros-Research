@@ -29,6 +29,7 @@ html:not([data-newyear]) .ny { display: none !important; }
 /* The sky and its reflection */
 .ny-sky, .ny-water { left: 0; width: 100%; transition: opacity .8s; }
 .ny-sky { top: 0; height: var(--h); }
+.ny-trails, .ny-water { mix-blend-mode: screen; } /* light only, so a faded trail leaves no smudge */
 .ny-water { top: var(--h); height: calc(100% - var(--h)); opacity: .55; }
 [data-newyear] #scene .sun { opacity: 0; }
 [data-newyear] #scene .path { background: repeating-linear-gradient(#ffd98a 0 2px, transparent 2px 11px); opacity: .3; }

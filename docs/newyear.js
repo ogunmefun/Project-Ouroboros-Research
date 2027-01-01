@@ -50,9 +50,9 @@ function step(dt) {
   while (plan.length && plan[0].at <= clock) { const { x, y, kind, scale } = plan.shift(); launch(x * W, y * H, kind, scale); }
   if (!counting && clock > nextSalvo) {
     rounds++;
-    if (rounds % 9 === 0) finale(10, .42); else for (let i = 0, n = pick([1, 2, 2, 3]); i < n; i++) { const [x, y] = spot(); add(i * .4, x / W, y / H); }
-    nextSalvo = clock + (rounds % 9 === 0 ? 8 : rand(1.9, 3.2));
-    if (lanterns.length < 14) lantern();
+    if (rounds % 8 === 0) finale(12, .36); else for (let i = 0, n = pick([4, 5, 6]); i < n; i++) { const [x, y] = spot(); add(i * .38, x / W, y / H, undefined, i ? 1 : 1.3); }
+    nextSalvo = clock + (rounds % 8 === 0 ? 14 : rand(2.1, 2.7));
+    for (let i = 0; i < 3 && lanterns.length < 34; i++) lantern();
   }
   // Fade the trails, in steps big enough that nothing faint is left behind
   if ((fading += dt) > 1 / 32) { g.globalCompositeOperation = "destination-out"; g.fillStyle = `rgba(0,0,0,${1 - Math.pow(.03, fading)})`; g.fillRect(0, 0, W, H); fading = 0; }
@@ -178,7 +178,7 @@ function make(tag, cls, html) { const e = document.createElement(tag); e.classNa
 function start() {
   if (on) return; on = true; root.dataset.newyear = "2027";
   if (!sky) {
-    sky = make("canvas", "ny ny-sky"); back = make("canvas", "ny ny-sky"); water = make("canvas", "ny ny-water"); g = sky.getContext("2d"); b = back.getContext("2d"); w = water.getContext("2d");
+    sky = make("canvas", "ny ny-sky ny-trails"); back = make("canvas", "ny ny-sky"); water = make("canvas", "ny ny-water"); g = sky.getContext("2d"); b = back.getContext("2d"); w = water.getContext("2d");
     const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ring.setAttribute("viewBox", "0 0 400 400"); ring.setAttribute("class", "ny ny-ring");
     ring.innerHTML = ["wide", "thin"].map(c => `<path class="${c}" pathLength="1" d="M206 27A174 174 0 0 1 374 200A174 163 0 0 1 26 200A174 174 0 0 1 206 27"/>`).join("");
     scene.querySelector(".hills").before(sky); scene.querySelector(".serpent.down").before(back, water); scene.querySelector(".serpent.up").after(ring, make("span", "ny ny-year mirror"), make("span", "ny ny-year"));
