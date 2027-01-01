@@ -26,6 +26,19 @@ Alexandria is an independent research project exploring what a persistent, conte
 | **What visitors can experience** | A guided, interactive browser preview using fictional scenarios, and a Digital Biology exhibit that compares published brain science with Alexandria's design. Both illustrate the research vision rather than offer unrestricted live chat. |
 | **What Alexandria could become** | A more continuous and adaptable companion with better long-term context, natural conversation, transparent uncertainty, and meaningful user control. This is a direction for research, not a promise of released functionality. |
 
+## Repository guide
+
+| Start here | Purpose |
+| --- | --- |
+| [ALEXANDRIA.md](ALEXANDRIA.md) | Companion identity, present research and intended direction |
+| [RESEARCH_BRIEF.md](RESEARCH_BRIEF.md) | Research questions, evaluation criteria and limitations |
+| [PREVIEW.md](PREVIEW.md) | What the public demonstration does and does not do |
+| [docs/README.md](docs/README.md) | Static site source, local preview instructions, accessibility and privacy |
+| [research/METHODOLOGY.md](research/METHODOLOGY.md) | Experimental methods and evidence standards |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Research contribution process and individual attribution |
+
+The public site is a static, scripted exhibit. To inspect it locally, follow the instructions in the site README. The local Alexandria runtime is a separate private project; the preview neither runs nor connects to it.
+
 ## Why this project exists
 
 A language model can produce a convincing answer in the moment. The deeper question is whether a companion can remain consistent over time, understand the limits of what it knows, respect a correction, disagree honestly, and adapt without surrendering its identity or the user's autonomy.
